@@ -571,6 +571,11 @@ def main():
 
     with tab5:
         st.header("5. Thesis Discussion & Replication")
+        st.markdown(
+            "This section explains what the out-of-fold (OOF) survival results mean for **glioblastoma "
+            "radiogenomics and radioresistance** in the UPENN-GBM cohort (**n = 601**), how to replicate "
+            "the workflow on other MRI cohorts, and the overarching conclusions of the study."
+        )
 
         m1, m2 = st.columns(2)
         with m1:
@@ -589,37 +594,50 @@ def main():
         st.subheader("1. Clinical vs. Radiogenomic Performance")
         st.markdown(
             """
-            - **Clinical Baseline Advantage (`0.6237` vs. `0.6029` C-index):** Under strict leakage-free out-of-fold evaluation, clinical covariates (`Age_at_scan_years`, `KPS`, `GTR_over90percent`) and molecular markers (`IDH1`, `MGMT`) provide higher standalone overall survival discrimination than high-dimensional radiomics alone.
-            - **Feature Dimensionality & Multi-Scanner Variance:** High-dimensional radiomic feature spaces across four MRI sequences (`T1`, `T2`, `T1GD`, `FLAIR`) carry collinearity and multi-scanner heterogeneity relative to `n = 601`, making leakage-free cross-validation essential to avoid optimistic bias.
-            - **Complementary Prognostic Role:** Radiomics complements—rather than replaces—clinical and molecular factors by capturing non-invasive spatial tumor heterogeneity and peritumoral tissue patterns.
+            - **Why the Clinical + Molecular Baseline Scores Higher (0.6237 vs. 0.6029 C-index):**
+              Under strict leakage-free out-of-fold evaluation, clinical variables (`Age_at_scan_years`, `KPS`, `GTR_over90percent`) and molecular markers (`IDH1`, `MGMT`) achieve a higher concordance index (`0.6237`) for overall survival than multi-sequence radiomics alone (`0.6029`). In plain terms, established patient factors—such as age at diagnosis, functional status (`KPS`), extent of surgical resection (`GTR_over90percent`), and tumor molecular profile (`IDH1`, `MGMT`)—directly capture major determinants of how long patients survive.
+            - **High Dimensionality, Collinearity & Multi-Scanner Variability:**
+              Extracting radiomic features across four MRI sequences (`T1`, `T2`, `T1GD`, and `FLAIR`) generates a large number of quantitative descriptors relative to `n = 601` subjects. Many radiomic features are strongly correlated with one another (collinearity) or sensitive to scanner differences, acquisition protocols, and intensity variations across institutions. Leakage-free out-of-fold validation prevents overly optimistic accuracy estimates and shows realistic, generalizable performance.
+            - **Why Radiogenomics Still Matters Alongside Clinical Factors:**
+              A slightly lower standalone C-index (`0.6029`) does not mean MRI radiomics lacks value. Clinical scores and molecular assays summarize broad patient or tumor states, whereas radiomics quantifies **spatial heterogeneity within the tumor and surrounding brain tissue** non-invasively from standard MRI scans—information that can complement clinical and molecular risk assessment.
             """
         )
 
         st.subheader("2. How These Results Predict Glioblastoma Radioresistance")
         st.markdown(
             """
-            - **Overall Survival as a Clinical Surrogate:** Because glioblastoma patients receive post-resection chemoradiotherapy, shorter out-of-fold overall survival (`os_time_days`) serves as a clinical surrogate for **treatment resistance and early post-radiotherapy progression**.
-            - **Peritumoral Edema & Microscopic Infiltration (`FLAIR` / `Label 2`):** `FLAIR` features within tumor sub-compartment `Label 2` reflect peritumoral edema and infiltrative margins—zones where invasive tumor cells and hypoxic microenvironments can evade high-dose radiation and drive relapse.
-            - **Integration with Molecular & Clinical Risk:** Combining `FLAIR` and `Label 2` spatial markers with `IDH1` status, `MGMT` promoter methylation, resection extent (`GTR_over90percent`), age, and `KPS` links imaging phenotypes with tumor biology and treatment response.
-            - **Developmental Scope:** Because overall survival reflects multiple clinical and molecular drivers—without direct clonogenic radiosensitivity assays or voxel-level radiotherapy dose maps—these findings represent a **non-invasive surrogate stratification pathway** for precision radiotherapy research and external validation.
+            - **Overall Survival as a Clinical Surrogate of Treatment Resistance:**
+              Patients with glioblastoma typically undergo maximal safe resection followed by radiotherapy and systemic therapy. In this context, shorter overall survival (`os_time_days`, tracked with `os_event`) acts as a **clinical surrogate for treatment resistance and early disease progression** after therapy. Models that stratify patients into higher-risk survival groups help flag tumors more likely to relapse early despite standard care.
+            - **Peritumoral Edema & Microscopic Infiltration (FLAIR and Label 2):**
+              Glioblastoma is notoriously infiltrative: microscopic tumor cells extend beyond the contrast-enhancing core into surrounding brain tissue. `FLAIR` MRI highlights vasogenic edema and non-enhancing/peritumoral tissue changes, and `Label 2` captures a key tumor sub-compartment in this peritumoral/edema region. Radiomic patterns in `FLAIR` / `Label 2` reflect tissue heterogeneity, fluid distribution, and infiltrative margins where tumor cells—and poorly oxygenated (hypoxic) microenvironments—can escape complete surgical removal or high-dose radiation and drive recurrence.
+            - **Connecting Imaging Phenotypes with Clinical & Molecular Biology:**
+              Interpreting `FLAIR` and `Label 2` imaging features alongside `IDH1` mutation status, `MGMT` promoter methylation, resection extent (`GTR_over90percent`), age, and `KPS` bridges **macroscopic/micro-textural MRI appearance** with **underlying tumor biology and clinical outcome**.
+            - **Important Scope & Developmental Caveat:**
+              Overall survival is influenced by multiple clinical, surgical, molecular, and post-treatment factors, and this pipeline does not measure direct cellular clonogenic radiosensitivity or voxel-wise radiotherapy dose distributions. Therefore, these results should be interpreted as a **non-invasive surrogate prognostic and stratification pathway** that supports hypothesis generation, risk-group exploration, and future radiotherapy-focused validation rather than serving alone as a clinical radiation-dose prescription tool.
             """
         )
 
         st.subheader("3. Applying This Pipeline to Other MRI Cohorts")
         st.markdown(
             """
-            1. **Co-Registered MRI Sequences & Masks:** Supply co-registered `T1`, `T2`, `T1GD`, and `FLAIR` MRI sequences and consistent tumor masks (`Label 2` and companion labels) using standardized resampling and intensity normalization.
-            2. **Locked PyRadiomics Parameter YAML:** Run feature extraction with the exact reference PyRadiomics YAML configuration so discretization, filters, and feature definitions match the training pipeline.
-            3. **Clinical, Molecular & Survival Schema Alignment:** Map external tables to `os_time_days`, `os_event`, `Age_at_scan_years`, `KPS`, `GTR_over90percent`, `IDH1`, and `MGMT` while observing dataset governance and licensing rules (such as TCIA CC BY 4.0).
-            4. **Leakage-Free Validation & External Inference:** Fit scalers, feature selectors, and harmonization strictly inside training folds, and apply frozen training-fold transformers and models directly to external MRI cohorts without refitting on test outcomes.
+            1. **Prepare Co-Registered Multi-Sequence MRI & Consistent Masks:**
+               Assemble co-registered `T1`, `T2`, `T1GD`, and `FLAIR` MRI volumes for each external subject along with consistent tumor segmentation masks (`Label 2` and companion labels). Apply the same spatial resampling and intensity normalization steps used during model development so voxel geometry and signal scales remain comparable.
+            2. **Run Feature Extraction with the Locked PyRadiomics YAML:**
+               Extract radiomic features using the exact reference PyRadiomics YAML configuration file (`binWidth`, image types/filters, and feature classes) so feature definitions match the training pipeline without drift.
+            3. **Standardize Clinical, Molecular & Survival Schemas:**
+               Map external cohort tables to consistent variable names and coding conventions (`Age_at_scan_years`, `KPS`, `GTR_over90percent`, `IDH1`, `MGMT`, `os_time_days`, and `os_event`), while adhering to data governance, ethics approvals, and dataset licensing terms (such as TCIA CC BY 4.0).
+            4. **Enforce Leakage-Free Validation & External Inference:**
+               Keep preprocessing, harmonization, and feature selection strictly inside training folds during development—never fitting transformers on test or external outcomes—and apply frozen training-fold pipelines to external cohorts to test true generalization.
             """
         )
 
-        st.subheader("4. Conclusion")
+        st.subheader("4. Detailed Conclusion")
         st.info(
-            "In the UPENN-GBM cohort (n = 601), clinical and molecular predictors achieve stronger standalone overall survival discrimination (0.6237 C-index) than multi-sequence radiogenomics alone (0.6029 C-index), while FLAIR and peritumoral Label 2 features highlight key spatial correlates of tumor infiltration and radioresistance. This leakage-free, version-controlled dashboard establishes a transparent foundation for precision radiotherapy risk stratification and multi-institutional MRI replication."
+            "In this leakage-free out-of-fold evaluation of the UPENN-GBM cohort (n = 601), clinical and molecular features "
+            "achieve a higher standalone overall survival concordance index (0.6237) than multi-sequence MRI radiogenomics "
+            "alone (0.6029), reflecting the strong prognostic weight of established clinical and molecular factors as well as "
+            "the high-dimensional, multi-scanner complexity of four-sequence radiomics (T1, T2, T1GD, FLAIR). At the same "
+            "time, FLAIR and peritumoral Label 2 features capture spatially relevant tissue heterogeneity around infiltrative "
+            "and edematous tumor margins linked to poorer survival outcomes—providing a transparent, reproducible surrogate "
+            "framework for understanding glioblastoma treatment resistance and guiding future multi-center MRI replication studies."
         )
-
-
-if __name__ == "__main__":
-    main()
