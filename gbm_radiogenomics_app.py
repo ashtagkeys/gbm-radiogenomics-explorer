@@ -1,4 +1,578 @@
-with tab5:
+from pathlib import Path
+import pandas as pd
+import streamlit as st
+
+st.set_page_config(
+    page_title="GBM Radiogenomics Explorer (UPENN-GBM, n=601)",
+    layout="wide",
+)
+
+BASE_DIR = Path(__file__).resolve().parent
+CLOUD_DATA_DIR = BASE_DIR / "cloud_data"
+
+
+@st.cache_data
+def load_csv(filename: str) -> pd.DataFrame | None:
+    path = CLOUD_DATA_DIR / filename
+    if path.exists():
+        return pd.read_csv(path)
+    return None
+
+
+def find_id_column(df: pd.DataFrame | None) -> str | None:
+    if df is None or df.empty:
+        return None
+    priority_exact = [
+        "subject_id",
+        "patient_id",
+        "case_id",
+        "id",
+        "upenn_id",
+        "subject",
+        "patient",
+    ]
+    lower_map = {col.lower(): col for col in df.columns}
+    for key in priority_exact:
+        if key in lower_map:
+            return lower_map[key]
+    for col in df.columns:
+        low = col.lower()
+        if any(token in low for token in ["id", "subject", "patient", "case", "upenn"]):
+            return col
+    return None
+
+
+def build_combined_subject_record(
+    subject_id: str,
+    tables: dict[str, pd.DataFrame | None],
+) -> tuple[pd.DataFrame, list[str]]:
+    """Merge matching rows for subject_id across all available CSV tables."""
+    merged_row: dict[str, object] = {"Subject_ID": subject_id}
+    matched_files: list[str] = []
+
+    for label, df in tables.items():
+        if df is None or df.empty:
+            continue
+        id_col = find_id_column(df)
+        if id_col is None:
+            continue
+        sub = df[df[id_col].astype(str) == str(subject_id)]
+        if sub.empty:
+            continue
+        matched_files.append(label)
+        row_dict = sub.iloc[0].to_dict()
+        for col, val in row_dict.items():
+            if col == id_col:
+                continue
+            target_col = col if col not in merged_row else f"{col} ({label})"
+            merged_row[target_col] = val
+
+    return pd.DataFrame([merged_row]), matched_files
+
+
+def collect_option_candidates(
+    tables: list[pd.DataFrame | None],
+    column_hints: list[str],
+    fallback_options: list[str],
+) -> list[str]:
+    """Gather unique values from matching columns or text cells, keeping clean defaults."""
+    found: list[str] = []
+    seen: set[str] = set()
+
+    for opt in fallback_options:
+        if opt not in seen:
+            seen.add(opt)
+            found.append(opt)
+
+    for df in tables:
+        if df is None or df.empty:
+            continue
+        matching_cols = [
+            c for c in df.columns if any(h in c.lower() for h in column_hints)
+        ]
+        for col in matching_cols:
+            for val in df[col].dropna().astype(str).tolist():
+                clean = val.strip()
+                if clean and clean not in seen:
+                    seen.add(clean)
+                    found.append(clean)
+
+        text_cols = [
+            c
+            for c in df.columns
+            if any(
+                k in c.lower()
+                for k in ["feature", "name", "term", "desc", "label", "seq", "class", "type"]
+            )
+        ]
+        for col in text_cols:
+            for cell in df[col].dropna().astype(str).tolist():
+                for token in fallback_options:
+                    if token.lower() in cell.lower() and token not in seen:
+                        seen.add(token)
+                        found.append(token)
+
+    return found
+
+
+def filter_table_by_token(
+    df: pd.DataFrame | None,
+    token: str,
+    column_hints: list[str],
+) -> pd.DataFrame:
+    """Return rows in df matching token across hinted columns or full row text."""
+    if df is None or df.empty or not token:
+        return pd.DataFrame() if df is None else df.iloc[0:0]
+
+    tok_low = token.strip().lower()
+    hint_cols = [c for c in df.columns if any(h in c.lower() for h in column_hints)]
+
+    if hint_cols:
+        mask = pd.Series(False, index=df.index)
+        for c in hint_cols:
+            mask = (
+                mask
+                | df[c].astype(str).str.strip().str.lower().eq(tok_low)
+                | df[c].astype(str).str.lower().str.contains(tok_low, na=False, regex=False)
+            )
+        return df[mask]
+
+    return df[
+        df.apply(
+            lambda r: r.astype(str).str.lower().str.contains(tok_low, na=False, regex=False).any(),
+            axis=1,
+        )
+    ]
+
+
+def render_independent_option_explorer(
+    dimension_title: str,
+    widget_key_prefix: str,
+    options: list[str],
+    tables: list[tuple[str, pd.DataFrame | None]],
+    exact_column_hints: list[str],
+) -> None:
+    """Render a standalone selector and full details for one chosen option without affecting others."""
+    st.markdown(f"#### {dimension_title}")
+    choice_options = ["— Select an option —"] + options
+    selected = st.selectbox(
+        f"Choose {dimension_title}:",
+        choice_options,
+        key=f"{widget_key_prefix}_select",
+    )
+
+    if selected == "— Select an option —":
+        st.caption(f"Select a {dimension_title.lower()} option above to inspect all matching details.")
+        return
+
+    matched_frames: list[pd.DataFrame] = []
+    matched_sources: list[str] = []
+
+    for table_label, df in tables:
+        sub = filter_table_by_token(df, selected, exact_column_hints)
+        if not sub.empty:
+            matched_sources.append(table_label)
+            copy_sub = sub.copy()
+            copy_sub.insert(0, "Source_Table", table_label)
+            matched_frames.append(copy_sub)
+
+    if not matched_frames:
+        st.info(
+            f"No rows in the loaded feature tables explicitly matched **{selected}**. "
+            "You can still inspect the full reference tables below."
+        )
+        return
+
+    combined_matches = pd.concat(matched_frames, ignore_index=True)
+    st.success(
+        f"**{selected}** matched **{len(combined_matches)}** row(s) across: "
+        + ", ".join(matched_sources)
+    )
+    st.dataframe(combined_matches, use_container_width=True)
+
+    with st.expander(f"Detailed Field-by-Field Breakdown for '{selected}'"):
+        for idx, row in combined_matches.iterrows():
+            st.markdown(f"**Match #{idx + 1} ({row.get('Source_Table', '')})**")
+            detail_df = pd.DataFrame(
+                {"Field": row.index.tolist(), "Value": [str(v) for v in row.values.tolist()]}
+            )
+            st.dataframe(detail_df, use_container_width=True)
+
+    st.download_button(
+        label=f"Download '{selected}' Details (CSV)",
+        data=combined_matches.to_csv(index=False).encode("utf-8"),
+        file_name=f"detail_{widget_key_prefix}_{selected.replace(' ', '_')}.csv",
+        mime="text/csv",
+        key=f"{widget_key_prefix}_dl",
+    )
+
+
+def main():
+    st.title("AI-Driven MRI Radiomics & Radiogenomics in Glioblastoma (n = 601)")
+    st.caption(
+        "UPENN-GBM 6-Stage Leakage-Free Out-of-Fold (OOF) Pipeline — "
+        "Benchmarks, Subject Lookup, Sequence & Feature Explorer, Replication & Thesis Discussion"
+    )
+
+    df_oof_metrics = load_csv("06_true_full_oof_model_metrics.csv")
+    df_oof_risk = load_csv("06_true_full_oof_survival_risk_scores.csv")
+    df_top_feat = load_csv("07_true_full_oof_top_features.csv")
+    df_stage5 = load_csv("07_true_full_stage5_risk_and_profiles.csv")
+    df_mol_prof = load_csv("07_true_full_molecular_profiles.csv")
+    df_grp_prof = load_csv("07_true_full_oof_group_profiles.csv")
+    df_comb_oof = load_csv("08_true_full_combined_clinical_radiogenomic_oof.csv")
+    df_comb_top = load_csv("08_true_full_combined_top_model_features.csv")
+    df_5group = load_csv("08_true_full_full_5group_modality_comparison.csv")
+
+    optional_subject_tables: dict[str, pd.DataFrame | None] = {
+        "Combined Clinical + Radiogenomic OOF": df_comb_oof,
+        "OOF Survival Risk Scores": df_oof_risk,
+        "Molecular Profiles": df_mol_prof,
+        "Stage 5 Risk & Profiles": df_stage5,
+        "OOF Group Profiles": df_grp_prof,
+    }
+    if CLOUD_DATA_DIR.exists():
+        for csv_path in sorted(CLOUD_DATA_DIR.glob("*.csv")):
+            if csv_path.name not in {
+                "06_true_full_oof_model_metrics.csv",
+                "06_true_full_oof_survival_risk_scores.csv",
+                "07_true_full_oof_top_features.csv",
+                "07_true_full_stage5_risk_and_profiles.csv",
+                "07_true_full_molecular_profiles.csv",
+                "07_true_full_oof_group_profiles.csv",
+                "08_true_full_combined_clinical_radiogenomic_oof.csv",
+                "08_true_full_combined_top_model_features.csv",
+                "08_true_full_full_5group_modality_comparison.csv",
+            }:
+                optional_subject_tables[csv_path.name] = load_csv(csv_path.name)
+
+    tab1, tab2, tab3, tab4, tab5 = st.tabs([
+        "1. Benchmark & Tertiles",
+        "2. Subject Lookup",
+        "3. Sequence & Features",
+        "4. Run on Other MRI Images",
+        "5. Thesis Discussion & Replication",
+    ])
+
+    with tab1:
+        st.header("1. Benchmark & Tertiles")
+        m1, m2, m3 = st.columns(3)
+        with m1:
+            st.metric("Clinical Baseline (OOF C-index)", "0.6237", "Age, KPS, GTR, IDH1, MGMT")
+        with m2:
+            st.metric("Radiogenomics (OOF C-index)", "0.6029", "4 Sequences (T1, T2, T1GD, FLAIR)")
+        with m3:
+            st.metric("Cohort Size", "n = 601", "UPENN-GBM Leakage-Free OOF")
+
+        if df_5group is not None:
+            st.subheader("5-Group Modality Benchmark")
+            st.dataframe(df_5group, use_container_width=True)
+
+        if df_oof_metrics is not None:
+            st.subheader("Out-of-Fold (OOF) Model Metrics")
+            st.dataframe(df_oof_metrics, use_container_width=True)
+
+        if df_stage5 is not None:
+            st.subheader("Stage 5 Risk Tertiles & Cohort Profiles")
+            st.dataframe(df_stage5, use_container_width=True)
+
+        if df_grp_prof is not None:
+            st.subheader("OOF Group Profiles")
+            st.dataframe(df_grp_prof, use_container_width=True)
+
+        if (
+            df_5group is None
+            and df_oof_metrics is None
+            and df_stage5 is None
+            and df_grp_prof is None
+        ):
+            st.info("Benchmark and tertile CSVs not found in `cloud_data/`.")
+
+    with tab2:
+        st.header("2. Subject Lookup")
+        st.caption(
+            "Inspect complete subject-level outcomes, risk scores, clinical/molecular markers, "
+            "and all available features across loaded tables."
+        )
+
+        all_ids: list[str] = []
+        seen_ids: set[str] = set()
+        for df in optional_subject_tables.values():
+            id_col = find_id_column(df)
+            if df is not None and id_col is not None:
+                for val in df[id_col].dropna().astype(str).tolist():
+                    if val not in seen_ids:
+                        seen_ids.add(val)
+                        all_ids.append(val)
+
+        if all_ids:
+            query = st.text_input("Search / filter Subject ID:")
+            filtered_ids = (
+                [s for s in all_ids if query.strip().lower() in s.lower()]
+                if query.strip()
+                else all_ids
+            )
+
+            if filtered_ids:
+                chosen_id = st.selectbox("Select Subject ID:", filtered_ids)
+                subject_df, matched_sources = build_combined_subject_record(
+                    chosen_id, optional_subject_tables
+                )
+
+                st.write(
+                    f"**Matched Tables ({len(matched_sources)}):** "
+                    + (", ".join(matched_sources) if matched_sources else "None")
+                )
+
+                highlight_keywords = [
+                    "risk",
+                    "score",
+                    "tertile",
+                    "group",
+                    "os_time",
+                    "os_event",
+                    "survival",
+                    "time",
+                    "event",
+                    "idh1",
+                    "mgmt",
+                    "age",
+                    "kps",
+                    "gtr",
+                ]
+                highlight_cols = [
+                    col
+                    for col in subject_df.columns
+                    if col != "Subject_ID"
+                    and any(k in col.lower() for k in highlight_keywords)
+                ]
+
+                if highlight_cols and not subject_df.empty:
+                    st.subheader("Outcomes, Risk Scores & Key Clinical/Molecular Profile")
+                    summary_cols = highlight_cols[:8]
+                    cols_ui = st.columns(min(4, len(summary_cols)))
+                    row_vals = subject_df.iloc[0]
+                    for idx, col_name in enumerate(summary_cols):
+                        val = row_vals[col_name]
+                        display_val = "NA" if pd.isna(val) else str(val)
+                        with cols_ui[idx % len(cols_ui)]:
+                            st.metric(label=col_name, value=display_val)
+
+                field_filter = st.text_input(
+                    "Filter subject features/columns by keyword (e.g., risk, os_, FLAIR, T1GD, age, IDH1):"
+                )
+                view_df = subject_df.copy()
+                if field_filter.strip():
+                    kw = field_filter.strip().lower()
+                    keep_cols = ["Subject_ID"] + [
+                        c for c in view_df.columns if c != "Subject_ID" and kw in c.lower()
+                    ]
+                    view_df = view_df[keep_cols]
+
+                st.subheader(
+                    f"Complete Subject Record: {chosen_id} "
+                    f"({max(0, len(view_df.columns) - 1)} fields shown)"
+                )
+                st.dataframe(view_df, use_container_width=True)
+
+                st.subheader("All Features & Values (Vertical Inspector)")
+                inspector_df = (
+                    view_df.T.reset_index()
+                    .rename(columns={"index": "Feature / Variable", 0: "Value"})
+                )
+                st.dataframe(inspector_df, use_container_width=True, height=420)
+
+                csv_bytes = subject_df.to_csv(index=False).encode("utf-8")
+                st.download_button(
+                    label=f"Download Full Record for {chosen_id} (CSV)",
+                    data=csv_bytes,
+                    file_name=f"subject_{chosen_id}_full_record.csv",
+                    mime="text/csv",
+                )
+            else:
+                st.warning("No matching Subject ID found for that filter.")
+        else:
+            st.info(
+                "No subject-level CSVs with a Subject/Patient ID column were found in `cloud_data/`."
+            )
+
+    with tab3:
+        st.header("3. Sequence & Features")
+        st.markdown(
+            """
+            - **MRI Sequences:** `T1`, `T2`, `T1GD`, and `FLAIR` paired with tumor sub-compartment masks (including peritumoral/edema `Label 2`) across the `n = 601` UPENN-GBM cohort.
+            - **Clinical, Molecular & Survival Variables:** `Age_at_scan_years`, `KPS`, `GTR_over90percent`, `IDH1`, `MGMT`, `os_time_days`, and `os_event`.
+            """
+        )
+
+        feature_tables_list = [df_top_feat, df_comb_top]
+        feature_tables_named = [
+            ("Top Radiogenomic Features", df_top_feat),
+            ("Top Combined Clinical + Radiogenomic Features", df_comb_top),
+        ]
+
+        label_options = collect_option_candidates(
+            feature_tables_list,
+            column_hints=["label", "roi", "mask", "region", "compartment"],
+            fallback_options=["Label 2", "Label 1", "Label 4"],
+        )
+        sequence_options = collect_option_candidates(
+            feature_tables_list,
+            column_hints=["seq", "sequence", "modality", "mri"],
+            fallback_options=["T1", "T2", "T1GD", "FLAIR"],
+        )
+        image_type_options = collect_option_candidates(
+            feature_tables_list,
+            column_hints=["image_type", "imagetype", "filter", "img_type"],
+            fallback_options=["original", "wavelet", "log"],
+        )
+        feature_class_options = collect_option_candidates(
+            feature_tables_list,
+            column_hints=["feature_class", "featureclass", "class", "family", "group"],
+            fallback_options=["firstorder", "glcm", "glrlm", "glszm", "gldm", "ngtdm", "shape"],
+        )
+
+        st.subheader("Independent Option Inspectors (Each Selection Shows Full Details Alone)")
+        col_left, col_right = st.columns(2)
+
+        with col_left:
+            render_independent_option_explorer(
+                dimension_title="Label",
+                widget_key_prefix="opt_label",
+                options=label_options,
+                tables=feature_tables_named,
+                exact_column_hints=["label", "roi", "mask", "region", "compartment"],
+            )
+            st.divider()
+            render_independent_option_explorer(
+                dimension_title="Image Type",
+                widget_key_prefix="opt_imgtype",
+                options=image_type_options,
+                tables=feature_tables_named,
+                exact_column_hints=["image_type", "imagetype", "filter", "img_type"],
+            )
+
+        with col_right:
+            render_independent_option_explorer(
+                dimension_title="Sequence",
+                widget_key_prefix="opt_seq",
+                options=sequence_options,
+                tables=feature_tables_named,
+                exact_column_hints=["seq", "sequence", "modality", "mri"],
+            )
+            st.divider()
+            render_independent_option_explorer(
+                dimension_title="Feature Class",
+                widget_key_prefix="opt_fclass",
+                options=feature_class_options,
+                tables=feature_tables_named,
+                exact_column_hints=["feature_class", "featureclass", "class", "family", "group"],
+            )
+
+        st.divider()
+        st.subheader("Optional Combined Multi-Filter (Does Not Alter Independent Inspectors Above)")
+        st.caption(
+            "Combine multiple criteria below only when you want an intersection slice; "
+            "each independent selector above remains unaffected."
+        )
+
+        c1, c2, c3, c4 = st.columns(4)
+        with c1:
+            comb_label = st.selectbox("Combined Label:", ["Any"] + label_options, key="comb_label")
+        with c2:
+            comb_seq = st.selectbox("Combined Sequence:", ["Any"] + sequence_options, key="comb_seq")
+        with c3:
+            comb_img = st.selectbox("Combined Image Type:", ["Any"] + image_type_options, key="comb_img")
+        with c4:
+            comb_cls = st.selectbox("Combined Feature Class:", ["Any"] + feature_class_options, key="comb_cls")
+
+        comb_kw = st.text_input("Optional keyword inside combined slice:", key="comb_kw")
+
+        any_combined_active = any(
+            v != "Any" for v in (comb_label, comb_seq, comb_img, comb_cls)
+        ) or bool(comb_kw.strip())
+
+        if any_combined_active:
+            comb_frames: list[pd.DataFrame] = []
+            for table_label, df in feature_tables_named:
+                if df is None or df.empty:
+                    continue
+                mask = pd.Series(True, index=df.index)
+                if comb_label != "Any":
+                    m = filter_table_by_token(
+                        df, comb_label, ["label", "roi", "mask", "region", "compartment"]
+                    ).index
+                    mask = mask & df.index.isin(m)
+                if comb_seq != "Any":
+                    m = filter_table_by_token(
+                        df, comb_seq, ["seq", "sequence", "modality", "mri"]
+                    ).index
+                    mask = mask & df.index.isin(m)
+                if comb_img != "Any":
+                    m = filter_table_by_token(
+                        df, comb_img, ["image_type", "imagetype", "filter", "img_type"]
+                    ).index
+                    mask = mask & df.index.isin(m)
+                if comb_cls != "Any":
+                    m = filter_table_by_token(
+                        df, comb_cls, ["feature_class", "featureclass", "class", "family", "group"]
+                    ).index
+                    mask = mask & df.index.isin(m)
+                if comb_kw.strip():
+                    kw_low = comb_kw.strip().lower()
+                    kw_mask = df.apply(
+                        lambda r: r.astype(str).str.lower().str.contains(kw_low, na=False, regex=False).any(),
+                        axis=1,
+                    )
+                    mask = mask & kw_mask
+
+                sub = df[mask]
+                if not sub.empty:
+                    copy_sub = sub.copy()
+                    copy_sub.insert(0, "Source_Table", table_label)
+                    comb_frames.append(copy_sub)
+
+            if comb_frames:
+                comb_result = pd.concat(comb_frames, ignore_index=True)
+                st.write(f"**Combined Slice Matches:** {len(comb_result)} row(s)")
+                st.dataframe(comb_result, use_container_width=True)
+                st.download_button(
+                    label="Download Combined Slice (CSV)",
+                    data=comb_result.to_csv(index=False).encode("utf-8"),
+                    file_name="combined_feature_slice.csv",
+                    mime="text/csv",
+                    key="comb_slice_dl",
+                )
+            else:
+                st.info("No rows matched all active combined filter criteria.")
+
+        st.divider()
+        st.subheader("Full Reference Feature Tables")
+
+        if df_top_feat is not None:
+            st.markdown("##### Top Radiogenomic Features")
+            st.dataframe(df_top_feat, use_container_width=True)
+        else:
+            st.info("`07_true_full_oof_top_features.csv` not found in `cloud_data/`.")
+
+        if df_comb_top is not None:
+            st.markdown("##### Top Combined Clinical + Radiogenomic Features")
+            st.dataframe(df_comb_top, use_container_width=True)
+
+    with tab4:
+        st.header("4. Run on Other MRI Images")
+        st.markdown(
+            """
+            Use the steps below to run this multi-sequence radiomics and survival pipeline on independent MRI cohorts:
+
+            1. **Prepare Co-Registered MRI Scans & Masks:** Assemble co-registered `T1`, `T2`, `T1GD`, and `FLAIR` MRI sequences with consistent tumor segmentation masks (`Label 2` and companion labels), spatial resampling, and intensity normalization.
+            2. **Apply Locked PyRadiomics YAML:** Extract radiomic features using the exact reference PyRadiomics YAML parameter file so discretization bin width, filters, and feature definitions stay identical to UPENN-GBM.
+            3. **Align Clinical, Molecular & Survival Fields:** Standardize external cohort columns to match `Age_at_scan_years`, `KPS`, `GTR_over90percent`, `IDH1`, `MGMT`, `os_time_days`, and `os_event`, while following dataset governance and licensing terms (such as TCIA CC BY 4.0).
+            4. **Run Leakage-Free External Scoring:** Keep preprocessing, feature selection, and harmonization strictly inside training folds—never refitting scalers or selectors on external evaluation targets—and export summary tables to `cloud_data/`.
+            """
+        )
+
+    with tab5:
         st.header("5. Thesis Discussion & Replication")
 
         m1, m2 = st.columns(2)
@@ -40,18 +614,4 @@ with tab5:
             1. **Co-Registered Scans & Masks:** Prepare `T1`, `T2`, `T1GD`, and `FLAIR` images with consistent masks (`Label 2` and companion labels), resampling, and normalization.
             2. **Locked PyRadiomics YAML:** Extract features with the reference YAML configuration to preserve identical filters, discretization, and definitions.
             3. **Schema & Governance Alignment:** Standardize `os_time_days`, `os_event`, `Age_at_scan_years`, `KPS`, `GTR_over90percent`, `IDH1`, and `MGMT` under applicable data terms (such as TCIA CC BY 4.0).
-            4. **Leakage-Free Inference:** Fit preprocessing, selection, and harmonization strictly inside training folds before scoring external cohorts.
-            """
-        )
-
-        st.subheader("4. Conclusion")
-        st.markdown(
-            """
-            - **Benchmark Summary:** Clinical and molecular features (`0.6237` C-index) surpass standalone four-sequence radiogenomics (`0.6029` C-index) across UPENN-GBM (`n = 601`).
-            - **Biological Takeaway:** `FLAIR` and `Label 2` peritumoral features highlight spatial correlates of tumor infiltration and radioresistance.
-            - **Readiness:** Leakage-free validation provides a reproducible basis for precision radiotherapy research and external MRI replication.
-            """
-        )
-        st.info(
-            "**Takeaway:** Clinical/molecular markers lead overall survival prediction (`0.6237` vs. `0.6029` C-index), while `FLAIR` / `Label 2` capture peritumoral radioresistance signals for external validation."
-        )
+            4. **Leakage-Free Inference:**
