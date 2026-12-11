@@ -97,7 +97,6 @@ def collect_option_candidates(
                     seen.add(clean)
                     found.append(clean)
 
-        # Also scan feature/name/description columns for embedded tokens (e.g., original_glcm, Label 2, FLAIR)
         text_cols = [
             c
             for c in df.columns
@@ -111,6 +110,36 @@ def collect_option_candidates(
                         found.append(token)
 
     return found
+
+
+def filter_table_by_token(
+    df: pd.DataFrame | None,
+    token: str,
+    column_hints: list[str],
+) -> pd.DataFrame:
+    """Return rows in df matching token across hinted columns or full row text."""
+    if df is None or df.empty or not token:
+        return pd.DataFrame() if df is None else df.iloc[0:0]
+
+    tok_low = token.strip().lower()
+    hint_cols = [c for c in df.columns if any(h in c.lower() for h in column_hints)]
+
+    if hint_cols:
+        mask = pd.Series(False, index=df.index)
+        for c in hint_cols:
+            mask = (
+                mask
+                | df[c].astype(str).str.strip().str.lower().eq(tok_low)
+                | df[c].astype(str).str.lower().str.contains(tok_low, na=False, regex=False)
+            )
+        return df[mask]
+
+    return df[
+        df.apply(
+            lambda r: r.astype(str).str.lower().str.contains(tok_low, na=False, regex=False).any(),
+            axis=1,
+        )
+    ]
 
 
 def render_independent_option_explorer(
@@ -135,30 +164,9 @@ def render_independent_option_explorer(
 
     matched_frames: list[pd.DataFrame] = []
     matched_sources: list[str] = []
-    sel_low = selected.strip().lower()
 
     for table_label, df in tables:
-        if df is None or df.empty:
-            continue
-
-        hint_cols = [
-            c for c in df.columns if any(h in c.lower() for h in exact_column_hints)
-        ]
-
-        if hint_cols:
-            col_mask = pd.Series(False, index=df.index)
-            for c in hint_cols:
-                col_mask = col_mask | df[c].astype(str).str.strip().str.lower().eq(sel_low) | df[
-                    c
-                ].astype(str).str.lower().str.contains(sel_low, na=False, regex=False)
-            sub = df[col_mask]
-        else:
-            row_mask = df.apply(
-                lambda r: r.astype(str).str.lower().str.contains(sel_low, na=False, regex=False).any(),
-                axis=1,
-            )
-            sub = df[row_mask]
-
+        sub = filter_table_by_token(df, selected, exact_column_hints)
         if not sub.empty:
             matched_sources.append(table_label)
             copy_sub = sub.copy()
@@ -457,6 +465,83 @@ def main():
                 tables=feature_tables_named,
                 exact_column_hints=["feature_class", "featureclass", "class", "family", "group"],
             )
+
+        st.divider()
+        st.subheader("Optional Combined Multi-Filter (Does Not Alter Independent Inspectors Above)")
+        st.caption(
+            "Combine multiple criteria below only when you want an intersection slice; "
+            "each independent selector above remains unaffected."
+        )
+
+        c1, c2, c3, c4 = st.columns(4)
+        with c1:
+            comb_label = st.selectbox("Combined Label:", ["Any"] + label_options, key="comb_label")
+        with c2:
+            comb_seq = st.selectbox("Combined Sequence:", ["Any"] + sequence_options, key="comb_seq")
+        with c3:
+            comb_img = st.selectbox("Combined Image Type:", ["Any"] + image_type_options, key="comb_img")
+        with c4:
+            comb_cls = st.selectbox("Combined Feature Class:", ["Any"] + feature_class_options, key="comb_cls")
+
+        comb_kw = st.text_input("Optional keyword inside combined slice:", key="comb_kw")
+
+        any_combined_active = any(
+            v != "Any" for v in (comb_label, comb_seq, comb_img, comb_cls)
+        ) or bool(comb_kw.strip())
+
+        if any_combined_active:
+            comb_frames: list[pd.DataFrame] = []
+            for table_label, df in feature_tables_named:
+                if df is None or df.empty:
+                    continue
+                mask = pd.Series(True, index=df.index)
+                if comb_label != "Any":
+                    m = filter_table_by_token(
+                        df, comb_label, ["label", "roi", "mask", "region", "compartment"]
+                    ).index
+                    mask = mask & df.index.isin(m)
+                if comb_seq != "Any":
+                    m = filter_table_by_token(
+                        df, comb_seq, ["seq", "sequence", "modality", "mri"]
+                    ).index
+                    mask = mask & df.index.isin(m)
+                if comb_img != "Any":
+                    m = filter_table_by_token(
+                        df, comb_img, ["image_type", "imagetype", "filter", "img_type"]
+                    ).index
+                    mask = mask & df.index.isin(m)
+                if comb_cls != "Any":
+                    m = filter_table_by_token(
+                        df, comb_cls, ["feature_class", "featureclass", "class", "family", "group"]
+                    ).index
+                    mask = mask & df.index.isin(m)
+                if comb_kw.strip():
+                    kw_low = comb_kw.strip().lower()
+                    kw_mask = df.apply(
+                        lambda r: r.astype(str).str.lower().str.contains(kw_low, na=False, regex=False).any(),
+                        axis=1,
+                    )
+                    mask = mask & kw_mask
+
+                sub = df[mask]
+                if not sub.empty:
+                    copy_sub = sub.copy()
+                    copy_sub.insert(0, "Source_Table", table_label)
+                    comb_frames.append(copy_sub)
+
+            if comb_frames:
+                comb_result = pd.concat(comb_frames, ignore_index=True)
+                st.write(f"**Combined Slice Matches:** {len(comb_result)} row(s)")
+                st.dataframe(comb_result, use_container_width=True)
+                st.download_button(
+                    label="Download Combined Slice (CSV)",
+                    data=comb_result.to_csv(index=False).encode("utf-8"),
+                    file_name="combined_feature_slice.csv",
+                    mime="text/csv",
+                    key="comb_slice_dl",
+                )
+            else:
+                st.info("No rows matched all active combined filter criteria.")
 
         st.divider()
         st.subheader("Full Reference Feature Tables")
