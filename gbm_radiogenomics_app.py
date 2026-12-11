@@ -1,4 +1,6 @@
 from pathlib import Path
+import joblib
+import numpy as np
 import pandas as pd
 import streamlit as st
 
@@ -9,6 +11,8 @@ st.set_page_config(
 
 BASE_DIR = Path(__file__).resolve().parent
 CLOUD_DATA_DIR = BASE_DIR / "cloud_data"
+MODELS_DIR = BASE_DIR / "models"
+DEFAULT_BUNDLE_PATH = MODELS_DIR / "gbm_risk_bundle.joblib"
 
 EXPECTED_CLOUD_FILES = [
     "06_true_full_oof_model_metrics.csv",
@@ -29,6 +33,103 @@ def load_csv(filename: str) -> pd.DataFrame | None:
     if path.exists():
         return pd.read_csv(path)
     return None
+
+
+@st.cache_resource
+def load_prediction_bundle(bundle_path: Path) -> dict | None:
+    if bundle_path.exists():
+        return joblib.load(bundle_path)
+    return None
+
+
+def score_uploaded_dataframe(df_input: pd.DataFrame, bundle: dict) -> pd.DataFrame:
+    """Align uploaded columns, apply frozen training transforms/selection, and score risk."""
+    required_cols: list[str] = list(bundle["feature_columns"])
+    selected_indices: list[int] = list(bundle["selected_indices"])
+    imputer = bundle["imputer"]
+    scaler = bundle["scaler"]
+    model = bundle["model"]
+    cutoffs = bundle.get("risk_tertile_cutoffs")
+
+    aligned = df_input.copy()
+    missing_cols = [c for c in required_cols if c not in aligned.columns]
+    for col in missing_cols:
+        aligned[col] = np.nan
+
+    X_raw = aligned[required_cols].apply(pd.to_numeric, errors="coerce").to_numpy(dtype=float)
+    X_imp = imputer.transform(X_raw)
+    X_sc = np.nan_to_num(scaler.transform(X_imp), nan=0.0, posinf=0.0, neginf=0.0)
+    X_sel = X_sc[:, selected_indices]
+
+    if hasattr(model, "predict_risk_scores"):
+        risk_scores = model.predict_risk_scores(X_sel)
+    elif hasattr(model, "predict_log_hazard_ratio"):
+        risk_scores = model.predict_log_hazard_ratio(X_sel)
+    else:
+        risk_scores = model.predict(X_sel)
+
+    results = df_input.copy()
+    results["Predicted_Risk_Score"] = risk_scores
+    results["Missing_Input_Columns_Count"] = int(len(missing_cols))
+
+    if cutoffs and len(cutoffs) == 2:
+        q33, q66 = float(cutoffs[0]), float(cutoffs[1])
+
+        def assign_tertile(val: float) -> str:
+            if val <= q33:
+                return "Low"
+            if val <= q66:
+                return "Intermediate"
+            return "High"
+
+        results["Risk_Tertile_Estimate"] = results["Predicted_Risk_Score"].apply(assign_tertile)
+
+    return results
+
+
+def render_upload_and_predict_panel() -> None:
+    st.subheader("Interactive Upload & Risk Scoring (Research Prototype)")
+    st.warning(
+        "Research & educational prototype only—not for clinical diagnosis or treatment decisions. "
+        "Predictions reflect statistical survival/risk patterns from the UPENN-GBM training cohort, "
+        "not a direct laboratory assay of radiation sensitivity."
+    )
+
+    bundle = load_prediction_bundle(DEFAULT_BUNDLE_PATH)
+    if bundle is None:
+        st.info(
+            "No saved model bundle found at `models/gbm_risk_bundle.joblib`. "
+            "Run `python export_inference_bundle.py` to generate it."
+        )
+        return
+
+    st.caption(
+        f"Loaded bundle: `{DEFAULT_BUNDLE_PATH.name}` | Model: `{bundle.get('model_type', 'Saved Model')}` | "
+        f"Expected features: `{len(bundle.get('feature_columns', []))}` | "
+        f"Selected features per score: `{len(bundle.get('selected_indices', []))}`"
+    )
+
+    uploaded_file = st.file_uploader(
+        "Upload a CSV with clinical, molecular, and/or extracted radiomic features:",
+        type=["csv"],
+        key="tab4_predict_csv_uploader",
+    )
+
+    if uploaded_file is not None:
+        try:
+            df_up = pd.read_csv(uploaded_file)
+            scored_df = score_uploaded_dataframe(df_up, bundle)
+            st.success(f"Scored {len(scored_df)} row(s).")
+            st.dataframe(scored_df, use_container_width=True)
+            st.download_button(
+                label="Download Predicted Risk Scores (CSV)",
+                data=scored_df.to_csv(index=False).encode("utf-8"),
+                file_name="predicted_gbm_risk_scores.csv",
+                mime="text/csv",
+                key="tab4_download_predictions",
+            )
+        except Exception as exc:
+            st.error(f"Could not score uploaded file: {exc}")
 
 
 def find_id_column(df: pd.DataFrame | None) -> str | None:
@@ -671,6 +772,9 @@ def main():
             4. **Run Leakage-Free External Scoring:** Keep preprocessing, feature selection, and harmonization strictly inside training folds—never refitting scalers or selectors on external evaluation targets—and export summary tables to `cloud_data/`.
             """
         )
+
+        st.divider()
+        render_upload_and_predict_panel()
 
         st.divider()
         render_provenance_and_file_status()
