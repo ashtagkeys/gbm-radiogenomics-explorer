@@ -128,13 +128,13 @@ def main():
         st.header("3. Sequence & Features")
         st.markdown(
             """
-            - **Full Thesis Sequences:** `T1`, `T2`, `T1GD`, and `FLAIR` paired with tumor sub-compartment masks (including peritumoral/edema `Label 2`).
-            - **Focused Sub-Study Sequences:** Streamlined `T1GD` + `FLAIR` subset targeting enhancing core and peritumoral edema/infiltration.
+            - **MRI Sequences:** `T1`, `T2`, `T1GD`, and `FLAIR` paired with tumor sub-compartment masks (including peritumoral/edema `Label 2`) across the `n = 601` UPENN-GBM cohort.
+            - **Clinical, Molecular & Survival Variables:** `Age_at_scan_years`, `KPS`, `GTR_over90percent`, `IDH1`, `MGMT`, `os_time_days`, and `os_event`.
             """
         )
 
         seq_filter = st.selectbox(
-            "Filter feature tables by MRI sequence keyword (optional):",
+            "Filter feature tables by MRI sequence or mask keyword (optional):",
             ["All", "FLAIR", "T1GD", "T1", "T2", "Label 2"],
         )
 
@@ -166,9 +166,9 @@ def main():
         st.header("4. Run on Other MRI Images")
         st.markdown(
             """
-            Use the steps below to run this radiomics and survival workflow on independent MRI cohorts:
+            Use the steps below to run this multi-sequence radiomics and survival pipeline on independent MRI cohorts:
 
-            1. **Prepare Co-Registered MRI Scans & Masks:** Assemble co-registered MRI sequences (`T1`, `T2`, `T1GD`, `FLAIR`, or a `T1GD` + `FLAIR` sub-study set) with consistent tumor segmentation masks (`Label 2` and companion labels), spatial resampling, and intensity normalization.
+            1. **Prepare Co-Registered MRI Scans & Masks:** Assemble co-registered `T1`, `T2`, `T1GD`, and `FLAIR` MRI sequences with consistent tumor segmentation masks (`Label 2` and companion labels), spatial resampling, and intensity normalization.
             2. **Apply Locked PyRadiomics YAML:** Extract radiomic features using the exact reference PyRadiomics YAML parameter file so discretization bin width, filters, and feature definitions stay identical to UPENN-GBM.
             3. **Align Clinical, Molecular & Survival Fields:** Standardize external cohort columns to match `Age_at_scan_years`, `KPS`, `GTR_over90percent`, `IDH1`, `MGMT`, `os_time_days`, and `os_event`, while following dataset governance and licensing terms (such as TCIA CC BY 4.0).
             4. **Run Leakage-Free External Scoring:** Keep preprocessing, feature selection, and harmonization strictly inside training folds—never refitting scalers or selectors on external evaluation targets—and export summary tables to `cloud_data/`.
@@ -214,7 +214,7 @@ def main():
         st.subheader("3. Applying This Pipeline to Other MRI Cohorts")
         st.markdown(
             """
-            1. **Co-Registered MRI Sequences & Masks:** Supply co-registered MRI sequences (`T1`, `T2`, `T1GD`, `FLAIR`, or a `T1GD` + `FLAIR` subset) and consistent tumor masks (`Label 2` and companion labels) using standardized resampling and intensity normalization.
+            1. **Co-Registered MRI Sequences & Masks:** Supply co-registered `T1`, `T2`, `T1GD`, and `FLAIR` MRI sequences and consistent tumor masks (`Label 2` and companion labels) using standardized resampling and intensity normalization.
             2. **Locked PyRadiomics Parameter YAML:** Run feature extraction with the exact reference PyRadiomics YAML configuration so discretization, filters, and feature definitions match the training pipeline.
             3. **Clinical, Molecular & Survival Schema Alignment:** Map external tables to `os_time_days`, `os_event`, `Age_at_scan_years`, `KPS`, `GTR_over90percent`, `IDH1`, and `MGMT` while observing dataset governance and licensing rules (such as TCIA CC BY 4.0).
             4. **Leakage-Free Validation & External Inference:** Fit scalers, feature selectors, and harmonization strictly inside training folds, and apply frozen training-fold transformers and models directly to external MRI cohorts without refitting on test outcomes.
@@ -223,7 +223,7 @@ def main():
 
         st.subheader("4. Conclusion")
         st.info(
-            "In the UPENN-GBM cohort (n = 601), clinical and molecular predictors achieve stronger standalone overall survival discrimination (0.6237 C-index) than multi-sequence radiogenomics alone (0.6029 C-index), while FLAIR and peritumoral Label 2 features highlight key spatial correlates of tumor infiltration and radioresistance. This leakage-free, version-controlled dashboard establishes a transparent foundation for precision radiotherapy risk stratification, focused T1GD + FLAIR sub-studies, and multi-institutional MRI replication."
+            "In the UPENN-GBM cohort (n = 601), clinical and molecular predictors achieve stronger standalone overall survival discrimination (0.6237 C-index) than multi-sequence radiogenomics alone (0.6029 C-index), while FLAIR and peritumoral Label 2 features highlight key spatial correlates of tumor infiltration and radioresistance. This leakage-free, version-controlled dashboard establishes a transparent foundation for precision radiotherapy risk stratification and multi-institutional MRI replication."
         )
 
 
