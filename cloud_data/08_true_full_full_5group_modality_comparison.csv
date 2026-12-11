@@ -1,0 +1,6 @@
+modality_group,n_raw_features,top_k_per_fold,mean_5fold_c_index,sd_5fold_c_index,pooled_oof_c_index,model_engine
+Clinicals_Alone,7,7,0.6249,0.0178,0.6237,Ridge_Survival_Proxy(alpha=50.0)
+Genomics_Alone_IDH1_MGMT,7,7,0.5787,0.0171,0.5693,Ridge_Survival_Proxy(alpha=50.0)
+Radiomics_Alone,6876,200,0.5616,0.0317,0.5619,Ridge_Survival_Proxy(alpha=50.0)
+Radiogenomics_Radiomics_Plus_Genomics,6883,200,0.5622,0.0289,0.5631,Ridge_Survival_Proxy(alpha=50.0)
+Combined_Clinicals_Plus_Radiogenomics,6890,200,0.6028,0.0279,0.6029,Ridge_Survival_Proxy(alpha=50.0)

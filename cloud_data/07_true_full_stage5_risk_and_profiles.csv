@@ -1,0 +1,602 @@
+Subject_ID,Gender,Age_at_scan_years,IDH1,MGMT,KPS,GTR_over90percent,os_time_days,os_event,oof_risk_score,oof_risk_tertile
+UPENN-GBM-00001_11,F,52.16,Wildtype,Not Available,Not Available,Y,960.0,1,-5.860303788584233,Intermediate
+UPENN-GBM-00002_11,F,61.3,Wildtype,Not Available,Not Available,Y,291.0,1,-6.135236564525695,Low
+UPENN-GBM-00003_11,M,42.82,Wildtype,Not Available,Not Available,Y,2838.0,1,-6.687947626712119,Low
+UPENN-GBM-00004_11,M,33.43,NOS/NEC,Not Available,Not Available,Y,623.0,1,-6.573689740837284,Low
+UPENN-GBM-00005_11,M,53.33,Wildtype,Not Available,Not Available,Y,1143.0,1,-6.206547088427167,Low
+UPENN-GBM-00006_11,M,52.99,Wildtype,Not Available,Not Available,Y,626.0,1,-6.628546970603919,Low
+UPENN-GBM-00007_11,M,56.96,Wildtype,Not Available,Not Available,Y,348.0,1,-5.581092716418039,Intermediate
+UPENN-GBM-00008_11,F,55.06,Wildtype,Not Available,Not Available,Y,469.0,1,-6.025227746141714,Low
+UPENN-GBM-00009_11,M,69.12,Wildtype,Not Available,Not Available,Y,561.0,1,-5.848307200315405,Intermediate
+UPENN-GBM-00010_11,M,77.54,Wildtype,Not Available,Not Available,Y,501.0,1,-5.322502644493996,High
+UPENN-GBM-00011_11,F,39.61,NOS/NEC,Not Available,Not Available,Y,798.0,1,-6.265724287025486,Low
+UPENN-GBM-00012_11,M,53.85,Wildtype,Not Available,Not Available,Y,882.0,1,-5.93250201967977,Low
+UPENN-GBM-00013_11,M,69.45,NOS/NEC,Not Available,Not Available,Y,472.0,1,-5.729160978185263,Intermediate
+UPENN-GBM-00014_11,M,68.06,Wildtype,Not Available,Not Available,Y,272.0,1,-6.025255947543741,Low
+UPENN-GBM-00015_11,M,54.9,Wildtype,Not Available,Not Available,Y,554.0,1,-6.12397230845589,Low
+UPENN-GBM-00016_11,M,70.89,Wildtype,Not Available,Not Available,Y,509.0,1,-5.836961474539682,Intermediate
+UPENN-GBM-00017_11,M,69.23,NOS/NEC,Not Available,Not Available,N,1297.0,1,-6.061146212928799,Low
+UPENN-GBM-00018_11,F,57.21,Wildtype,Not Available,Not Available,Y,1170.0,1,-5.569951461130342,Intermediate
+UPENN-GBM-00019_11,F,43.12,Wildtype,Not Available,Not Available,Y,1358.0,1,-6.0735833995262745,Low
+UPENN-GBM-00020_11,M,50.86,Wildtype,Not Available,Not Available,Y,425.0,1,-5.5653591494234576,Intermediate
+UPENN-GBM-00021_11,F,49.04,Wildtype,Not Available,Not Available,Y,510.0,1,-6.449079192588103,Low
+UPENN-GBM-00022_11,F,53.88,Wildtype,Unmethylated,Not Available,Not Available,1882.0,1,-5.223059496466767,High
+UPENN-GBM-00023_11,M,55.57,Wildtype,Not Available,Not Available,N,1341.0,0,-5.796745731516701,Intermediate
+UPENN-GBM-00024_11,M,54.26,Wildtype,Not Available,Not Available,Y,454.0,1,-6.025099859978703,Low
+UPENN-GBM-00025_11,F,64.32,Wildtype,Not Available,Not Available,Y,710.0,1,-5.620662938324408,Intermediate
+UPENN-GBM-00026_11,M,52.43,NOS/NEC,Not Available,Not Available,N,363.0,1,-5.897455928473011,Intermediate
+UPENN-GBM-00027_11,F,65.08,Wildtype,Not Available,Not Available,Y,407.0,1,-5.802479416051376,Intermediate
+UPENN-GBM-00028_11,F,67.35,Wildtype,Not Available,Not Available,N,368.0,1,-5.45565319510497,High
+UPENN-GBM-00029_11,M,22.03,Wildtype,Not Available,Not Available,Y,1504.0,1,-1.5165167645599684,High
+UPENN-GBM-00030_11,M,66.81,Wildtype,Not Available,Not Available,Y,502.0,1,-6.035166211244604,Low
+UPENN-GBM-00031_11,M,65.92,Wildtype,Not Available,Not Available,N,2207.0,1,-6.2409167704082975,Low
+UPENN-GBM-00032_11,M,63.26,NOS/NEC,Not Available,Not Available,Y,272.0,1,-6.246821528523931,Low
+UPENN-GBM-00033_11,M,60.52,Wildtype,Not Available,Not Available,Y,707.0,1,-6.846072187086734,Low
+UPENN-GBM-00034_11,F,53.63,Wildtype,Unmethylated,Not Available,N,464.0,1,-5.629082847144778,Intermediate
+UPENN-GBM-00035_11,M,56.25,Wildtype,Not Available,Not Available,Y,364.0,1,-5.885543760072025,Intermediate
+UPENN-GBM-00036_11,M,42.14,Wildtype,Not Available,Not Available,Y,808.0,1,-6.64256108832075,Low
+UPENN-GBM-00037_11,M,58.41,Wildtype,Not Available,Not Available,Y,664.0,1,-6.813142623570639,Low
+UPENN-GBM-00038_11,M,57.99,Wildtype,Not Available,Not Available,N,268.0,1,-6.151076900956181,Low
+UPENN-GBM-00039_11,F,64.5,Wildtype,Not Available,Not Available,Y,2048.0,1,-5.783482139028376,Intermediate
+UPENN-GBM-00040_11,M,52.45,Wildtype,Not Available,Not Available,Y,360.0,1,-6.023822513698637,Low
+UPENN-GBM-00041_11,M,65.65,Wildtype,Not Available,Not Available,Y,598.0,1,-6.066336619613287,Low
+UPENN-GBM-00042_11,M,62.05,Wildtype,Not Available,Not Available,Y,371.0,1,-5.2104652785337775,High
+UPENN-GBM-00043_11,M,63.48,NOS/NEC,Not Available,Not Available,Y,172.0,1,-6.05079461650474,Low
+UPENN-GBM-00044_11,M,63.41,Wildtype,Not Available,Not Available,Y,379.0,1,-5.835083707337222,Intermediate
+UPENN-GBM-00045_11,F,50.8,Wildtype,Not Available,Not Available,Y,538.0,1,-5.612192149027869,Intermediate
+UPENN-GBM-00046_11,M,58.75,Wildtype,Not Available,Not Available,Y,195.0,1,-5.505955841804612,Intermediate
+UPENN-GBM-00047_11,M,63.44,NOS/NEC,Not Available,Not Available,Y,437.0,1,-5.777062712505533,Intermediate
+UPENN-GBM-00048_11,M,65.22,Wildtype,Not Available,Not Available,N,1159.0,1,-5.698597509127737,Intermediate
+UPENN-GBM-00049_11,M,57.67,Wildtype,Not Available,Not Available,Y,224.0,1,-6.104731408575229,Low
+UPENN-GBM-00050_11,M,54.04,Wildtype,Not Available,Not Available,Y,662.0,1,-6.404728244376596,Low
+UPENN-GBM-00051_11,F,60.21,Wildtype,Not Available,Not Available,Y,781.0,1,-4.909238289547456,High
+UPENN-GBM-00052_11,M,53.35,NOS/NEC,Not Available,Not Available,Y,563.0,1,-6.103960547244784,Low
+UPENN-GBM-00053_11,M,64.0,Wildtype,Not Available,Not Available,Y,396.0,1,-5.471931214635456,High
+UPENN-GBM-00054_11,F,39.88,NOS/NEC,Not Available,Not Available,Y,412.0,1,-6.170377296914413,Low
+UPENN-GBM-00055_11,M,57.87,Wildtype,Not Available,Not Available,Y,74.0,1,-5.812195908629888,Intermediate
+UPENN-GBM-00056_11,F,68.84,Wildtype,Not Available,Not Available,Y,2516.0,1,-5.67470106046159,Intermediate
+UPENN-GBM-00057_11,M,65.95,Wildtype,Not Available,Not Available,Y,673.0,1,-5.503653061028365,High
+UPENN-GBM-00058_11,M,50.92,Wildtype,Not Available,Not Available,Y,392.0,1,-4.577797409592616,High
+UPENN-GBM-00059_11,M,56.53,Wildtype,Not Available,Not Available,Y,369.0,1,-5.64386368736177,Intermediate
+UPENN-GBM-00060_11,M,59.07,Wildtype,Not Available,Not Available,Y,445.0,1,-5.860297818571338,Intermediate
+UPENN-GBM-00061_11,M,60.22,NOS/NEC,Not Available,Not Available,N,851.0,1,-5.943622958520619,Low
+UPENN-GBM-00062_11,M,61.4,Wildtype,Not Available,Not Available,Y,427.0,1,-5.860691949758252,Intermediate
+UPENN-GBM-00063_11,F,80.8,Wildtype,Not Available,Not Available,Y,1152.0,1,-5.548805297438016,Intermediate
+UPENN-GBM-00064_11,F,73.75,Wildtype,Not Available,Not Available,Y,879.0,1,-5.8778377206443695,Intermediate
+UPENN-GBM-00065_11,F,75.64,NOS/NEC,Not Available,Not Available,Y,111.0,1,-5.626166666622539,Intermediate
+UPENN-GBM-00066_11,F,62.46,Wildtype,Not Available,Not Available,Y,493.0,1,-4.465384993593982,High
+UPENN-GBM-00067_11,F,72.39,NOS/NEC,Not Available,Not Available,Y,282.0,1,-4.701711795126229,High
+UPENN-GBM-00068_11,M,52.2,Wildtype,Indeterminate,Not Available,Y,389.0,1,-6.247000001180172,Low
+UPENN-GBM-00069_11,M,50.77,Wildtype,Not Available,Not Available,Y,296.0,1,-6.565634697600625,Low
+UPENN-GBM-00070_11,F,75.63,Wildtype,Not Available,Not Available,Y,37.0,1,-5.653120850011222,Intermediate
+UPENN-GBM-00071_11,F,37.13,Mutated,Not Available,Not Available,Y,6129.0,0,-5.958246787215529,Low
+UPENN-GBM-00072_11,F,59.79,Wildtype,Not Available,Not Available,Y,553.0,1,-5.822901282620056,Intermediate
+UPENN-GBM-00073_11,M,68.99,NOS/NEC,Not Available,Not Available,Y,291.0,1,-5.800133279012497,Intermediate
+UPENN-GBM-00074_11,M,56.51,NOS/NEC,Not Available,Not Available,Y,1071.0,1,-6.388506290500439,Low
+UPENN-GBM-00075_11,M,54.1,Wildtype,Not Available,Not Available,Y,278.0,1,-6.227826290071111,Low
+UPENN-GBM-00076_11,M,61.42,NOS/NEC,Not Available,Not Available,Not Available,54.0,1,-4.583311378981533,High
+UPENN-GBM-00077_11,M,80.93,Wildtype,Not Available,Not Available,Y,54.0,1,-5.332330785505052,High
+UPENN-GBM-00078_11,M,70.74,Wildtype,Indeterminate,Not Available,Y,158.0,1,-5.01216620517784,High
+UPENN-GBM-00079_11,F,78.67,NOS/NEC,Not Available,Not Available,Y,57.0,1,-5.750396855192311,Intermediate
+UPENN-GBM-00080_11,F,57.71,NOS/NEC,Not Available,Not Available,Y,583.0,1,-5.827885586996667,Intermediate
+UPENN-GBM-00081_11,M,63.0,NOS/NEC,Not Available,Not Available,Y,24.0,1,-5.134808403341265,High
+UPENN-GBM-00082_11,M,44.78,Wildtype,Indeterminate,Not Available,Y,351.0,1,-5.899230608116965,Intermediate
+UPENN-GBM-00083_11,M,68.78,Wildtype,Not Available,60,Y,333.0,1,-5.856557936225958,Intermediate
+UPENN-GBM-00084_11,F,47.22,Wildtype,Not Available,Not Available,Y,442.0,1,-5.562055714563506,Intermediate
+UPENN-GBM-00085_11,M,48.18,Wildtype,Not Available,Not Available,Y,6135.0,0,-6.16121793239759,Low
+UPENN-GBM-00086_11,M,70.81,Wildtype,Not Available,Not Available,N,146.0,1,-5.702020502138983,Intermediate
+UPENN-GBM-00087_11,M,71.76,NOS/NEC,Not Available,Not Available,Y,44.0,1,-5.639510286929249,Intermediate
+UPENN-GBM-00088_11,M,47.32,Wildtype,Unmethylated,90,Y,334.0,1,-6.514719793674547,Low
+UPENN-GBM-00089_11,M,77.37,Wildtype,Not Available,90,Y,1475.0,1,-5.027875360032367,High
+UPENN-GBM-00090_11,F,66.91,Wildtype,Not Available,Not Available,N,400.0,1,-5.321038044302213,High
+UPENN-GBM-00091_11,M,70.54,Wildtype,Unmethylated,Not Available,N,200.0,1,-5.433803727889503,High
+UPENN-GBM-00092_11,F,66.44,Wildtype,Unmethylated,80,Y,30.0,1,-5.177456807697963,High
+UPENN-GBM-00093_11,F,51.3,Wildtype,Unmethylated,70,Y,616.0,1,-6.209157895485145,Low
+UPENN-GBM-00094_11,M,65.95,Wildtype,Unmethylated,Not Available,Y,383.0,1,-5.745452593807893,Intermediate
+UPENN-GBM-00095_11,M,61.15,Wildtype,Methylated,Not Available,N,289.0,1,-5.778229139892881,Intermediate
+UPENN-GBM-00096_11,F,63.58,Wildtype,Not Available,Not Available,N,20.0,1,-5.996365872952793,Low
+UPENN-GBM-00097_11,M,57.01,Wildtype,Not Available,90,N,709.0,1,-5.730655261923449,Intermediate
+UPENN-GBM-00098_11,F,62.67,Wildtype,Methylated,Not Available,Y,524.0,1,-6.155916633389303,Low
+UPENN-GBM-00099_11,M,56.37,Wildtype,Not Available,90,Y,578.0,1,-6.2251769372564105,Low
+UPENN-GBM-00100_11,M,46.18,NOS/NEC,Not Available,Not Available,N,205.0,1,-5.029695037685157,High
+UPENN-GBM-00101_11,M,60.9,NOS/NEC,Not Available,Not Available,N,339.0,1,-5.748107268247393,Intermediate
+UPENN-GBM-00102_11,M,77.43,NOS/NEC,Not Available,Not Available,Y,106.0,1,-5.067763622922508,High
+UPENN-GBM-00103_11,F,78.68,NOS/NEC,Not Available,Not Available,N,66.0,1,-4.690655968469111,High
+UPENN-GBM-00104_11,F,73.09,Wildtype,Not Available,Not Available,N,211.0,1,-5.029174799209292,High
+UPENN-GBM-00105_11,F,74.05,NOS/NEC,Not Available,Not Available,N,32.0,1,-5.468953676233297,High
+UPENN-GBM-00106_11,F,72.4,NOS/NEC,Not Available,Not Available,Y,104.0,1,-5.862036234584207,Intermediate
+UPENN-GBM-00107_11,M,54.35,NOS/NEC,Not Available,Not Available,N,472.0,1,-5.895548656785051,Intermediate
+UPENN-GBM-00108_11,M,66.99,NOS/NEC,Not Available,Not Available,N,173.0,1,-5.149745393907433,High
+UPENN-GBM-00109_11,M,51.02,NOS/NEC,Not Available,Not Available,Y,351.0,1,-6.410712858183101,Low
+UPENN-GBM-00110_11,F,61.44,NOS/NEC,Not Available,Not Available,N,257.0,1,-5.541559019339767,Intermediate
+UPENN-GBM-00111_11,M,72.49,NOS/NEC,Not Available,Not Available,N,290.0,1,-5.853919962686339,Intermediate
+UPENN-GBM-00112_11,M,64.07,NOS/NEC,Not Available,Not Available,Y,494.0,1,-6.10569469041222,Low
+UPENN-GBM-00113_11,F,68.8,Wildtype,Not Available,Not Available,Y,479.0,1,-5.901650211952432,Intermediate
+UPENN-GBM-00114_11,F,47.1,NOS/NEC,Not Available,Not Available,Y,1302.0,1,-5.964198804473443,Low
+UPENN-GBM-00115_11,F,72.36,Wildtype,Methylated,Not Available,N,87.0,1,-5.421219923065687,High
+UPENN-GBM-00116_11,M,56.56,Wildtype,Not Available,90,N,65.0,1,-5.95392587871838,Low
+UPENN-GBM-00117_11,F,77.03,Wildtype,Unmethylated,Not Available,N,173.0,1,-5.842963189393863,Intermediate
+UPENN-GBM-00118_11,M,73.89,Wildtype,Indeterminate,Not Available,Y,30.0,1,-5.663099599252665,Intermediate
+UPENN-GBM-00119_11,F,54.1,Wildtype,Indeterminate,80,Y,84.0,1,-6.443214342551345,Low
+UPENN-GBM-00120_11,F,78.75,Wildtype,Unmethylated,90,N,289.0,1,-5.44246305451566,High
+UPENN-GBM-00121_11,M,58.52,Wildtype,Unmethylated,Not Available,N,226.0,1,-6.096439327006359,Low
+UPENN-GBM-00122_11,M,64.22,Wildtype,Unmethylated,90,Y,284.0,1,-5.866637029765509,Intermediate
+UPENN-GBM-00123_11,F,24.61,Mutated,Not Available,Not Available,Not Available,488.0,0,-5.7479296796470205,Intermediate
+UPENN-GBM-00124_11,F,76.36,Wildtype,Methylated,100,N,735.0,1,-5.395838885330355,High
+UPENN-GBM-00125_11,F,23.96,Wildtype,Unmethylated,100,Y,1525.0,1,-6.497902859951747,Low
+UPENN-GBM-00126_11,M,50.76,Wildtype,Indeterminate,Not Available,N,766.0,1,-5.535818327856901,Intermediate
+UPENN-GBM-00127_11,M,68.85,Wildtype,Not Available,Not Available,Y,721.0,1,-5.838508773197718,Intermediate
+UPENN-GBM-00128_11,F,81.29,Wildtype,Methylated,90,Y,990.0,1,-5.268514959816268,High
+UPENN-GBM-00129_11,M,57.59,Wildtype,Unmethylated,Not Available,Y,171.0,1,-6.088956940963,Low
+UPENN-GBM-00130_11,M,52.5,Wildtype,Not Available,Not Available,Y,831.0,1,-5.767748981965779,Intermediate
+UPENN-GBM-00131_11,M,76.3,Wildtype,Methylated,Not Available,Y,852.0,1,-5.910114134697812,Intermediate
+UPENN-GBM-00132_11,M,48.02,Wildtype,Unmethylated,Not Available,Y,922.0,1,-6.039730147021673,Low
+UPENN-GBM-00133_11,M,73.2,Wildtype,Unmethylated,Not Available,Y,744.0,1,-4.677518054261029,High
+UPENN-GBM-00134_11,M,45.03,Wildtype,Unmethylated,90,Y,494.0,1,-6.339271962784761,Low
+UPENN-GBM-00135_11,M,55.59,Wildtype,Methylated,Not Available,N,879.0,1,-5.402805842773053,High
+UPENN-GBM-00136_11,M,64.65,Wildtype,Unmethylated,Not Available,N,211.0,1,-5.129255282900273,High
+UPENN-GBM-00137_11,M,47.47,Wildtype,Indeterminate,Not Available,N,320.0,1,-5.499911417817427,High
+UPENN-GBM-00138_11,F,60.66,Wildtype,Methylated,Not Available,N,1527.0,1,-5.6806477691496005,Intermediate
+UPENN-GBM-00139_11,M,58.52,Wildtype,Unmethylated,Not Available,N,208.0,1,-4.801474035505583,High
+UPENN-GBM-00140_11,M,47.22,Wildtype,Unmethylated,Not Available,Y,664.0,1,-6.465500015862437,Low
+UPENN-GBM-00141_11,M,78.41,Wildtype,Unmethylated,Not Available,N,528.0,1,-5.870612776672289,Intermediate
+UPENN-GBM-00143_11,M,40.04,Wildtype,Unmethylated,Not Available,Y,411.0,1,-6.084898488007704,Low
+UPENN-GBM-00144_11,F,53.07,Wildtype,Unmethylated,Not Available,Y,270.0,1,-5.483231673634547,High
+UPENN-GBM-00145_11,F,65.81,Wildtype,Unmethylated,Not Available,Y,351.0,1,-7.434201953929931,Low
+UPENN-GBM-00146_11,M,48.74,Wildtype,Unmethylated,90,Y,1178.0,1,-6.432728007772376,Low
+UPENN-GBM-00147_11,F,82.41,Wildtype,Unmethylated,Not Available,N,80.0,1,-5.840179838108752,Intermediate
+UPENN-GBM-00148_11,M,55.51,Wildtype,Unmethylated,Not Available,Y,604.0,1,-6.241779462659901,Low
+UPENN-GBM-00149_11,F,69.3,Wildtype,Unmethylated,Not Available,N,233.0,1,-5.40780570949445,High
+UPENN-GBM-00150_11,F,55.95,Wildtype,Unmethylated,90,Y,733.0,1,-6.562746243779966,Low
+UPENN-GBM-00151_11,M,67.43,Wildtype,Unmethylated,Not Available,Y,618.0,1,-6.312374093951332,Low
+UPENN-GBM-00152_11,F,57.4,NOS/NEC,Not Available,Not Available,Y,742.0,1,-3.7146434731350415,High
+UPENN-GBM-00153_11,M,59.91,NOS/NEC,Not Available,Not Available,Not Available,234.0,1,-5.939857922084419,Low
+UPENN-GBM-00154_11,F,72.11,Wildtype,Not Available,Not Available,Y,209.0,1,-4.888360827134394,High
+UPENN-GBM-00155_11,F,69.13,NOS/NEC,Not Available,Not Available,N,503.0,1,-5.786455985823412,Intermediate
+UPENN-GBM-00156_11,F,70.14,Wildtype,Not Available,Not Available,Y,359.0,1,-6.69827550788173,Low
+UPENN-GBM-00157_11,F,61.39,NOS/NEC,Not Available,Not Available,N,235.0,1,-5.399104352128366,High
+UPENN-GBM-00158_11,M,69.68,NOS/NEC,Not Available,Not Available,Y,152.0,1,-6.395822103559896,Low
+UPENN-GBM-00159_11,M,63.88,NOS/NEC,Not Available,Not Available,Not Available,264.0,1,-5.771444614048727,Intermediate
+UPENN-GBM-00160_11,F,58.84,NOS/NEC,Not Available,Not Available,Y,790.0,1,-6.937928574247508,Low
+UPENN-GBM-00161_11,F,59.81,NOS/NEC,Not Available,Not Available,Y,80.0,1,-5.854411818348964,Intermediate
+UPENN-GBM-00162_11,F,73.49,NOS/NEC,Not Available,Not Available,Y,557.0,1,-5.685750683988376,Intermediate
+UPENN-GBM-00163_11,F,63.78,Wildtype,Indeterminate,Not Available,N,2951.0,1,-5.495709789359867,High
+UPENN-GBM-00164_11,F,46.79,Wildtype,Not Available,Not Available,N,1193.0,1,-5.98020943271333,Low
+UPENN-GBM-00165_11,M,66.64,Wildtype,Not Available,Not Available,N,44.0,1,-5.713354847548525,Intermediate
+UPENN-GBM-00166_11,F,52.31,Wildtype,Not Available,Not Available,Y,388.0,1,-6.108758156151283,Low
+UPENN-GBM-00167_11,M,65.36,NOS/NEC,Not Available,Not Available,Y,94.0,1,-5.483815368221015,High
+UPENN-GBM-00168_11,M,76.99,NOS/NEC,Not Available,Not Available,N,93.0,1,-4.929865769777115,High
+UPENN-GBM-00169_11,F,72.09,NOS/NEC,Not Available,Not Available,Y,23.0,1,-5.137644660185315,High
+UPENN-GBM-00170_11,M,51.79,Wildtype,Not Available,Not Available,N,505.0,1,-5.448663658470514,High
+UPENN-GBM-00171_11,M,68.93,Wildtype,Not Available,Not Available,Y,846.0,1,-5.737101378524962,Intermediate
+UPENN-GBM-00172_11,M,63.02,Wildtype,Not Available,Not Available,Y,457.0,1,-6.541322882051578,Low
+UPENN-GBM-00173_11,M,75.76,Wildtype,Not Available,Not Available,Y,233.0,1,-5.428165038210605,High
+UPENN-GBM-00174_11,M,37.3,NOS/NEC,Not Available,Not Available,Not Available,1615.0,1,-7.010858277737538,Low
+UPENN-GBM-00175_11,M,80.06,NOS/NEC,Not Available,Not Available,Y,98.0,1,-5.009551237036892,High
+UPENN-GBM-00176_11,F,80.45,NOS/NEC,Not Available,Not Available,Y,56.0,1,0.0509642079491436,High
+UPENN-GBM-00177_11,F,67.52,Wildtype,Not Available,Not Available,Y,154.0,1,-5.958026482473173,Low
+UPENN-GBM-00178_11,F,86.87,Wildtype,Not Available,Not Available,Y,276.0,1,-4.604545514364788,High
+UPENN-GBM-00179_11,M,43.42,NOS/NEC,Not Available,Not Available,Y,988.0,1,-6.4941213229434975,Low
+UPENN-GBM-00180_11,F,60.99,Wildtype,Not Available,Not Available,Y,146.0,1,-6.09837291452871,Low
+UPENN-GBM-00181_11,M,54.49,NOS/NEC,Not Available,Not Available,Y,578.0,1,-6.352401724320967,Low
+UPENN-GBM-00182_11,M,75.93,NOS/NEC,Not Available,Not Available,Y,15.0,1,-5.696944257906943,Intermediate
+UPENN-GBM-00183_11,F,55.87,Wildtype,Not Available,Not Available,Y,1829.0,1,-6.389864714264572,Low
+UPENN-GBM-00184_11,M,85.46,NOS/NEC,Not Available,Not Available,Y,60.0,1,-4.80984086632135,High
+UPENN-GBM-00185_11,F,88.5,Wildtype,Not Available,Not Available,Y,200.0,1,-5.208225019787259,High
+UPENN-GBM-00186_11,F,55.35,Wildtype,Not Available,Not Available,Y,642.0,1,-5.971853933940846,Low
+UPENN-GBM-00187_11,F,55.09,Wildtype,Not Available,Not Available,Y,1346.0,1,-6.166127547308446,Low
+UPENN-GBM-00188_11,M,44.46,NOS/NEC,Not Available,Not Available,Y,4049.0,0,-5.883762963795461,Intermediate
+UPENN-GBM-00189_11,F,69.46,NOS/NEC,Not Available,Not Available,Y,382.0,1,-5.805151073033075,Intermediate
+UPENN-GBM-00190_11,M,56.66,Wildtype,Not Available,Not Available,Y,136.0,1,-5.824773291834168,Intermediate
+UPENN-GBM-00191_11,F,57.63,NOS/NEC,Not Available,Not Available,Y,51.0,1,-5.655029112302553,Intermediate
+UPENN-GBM-00192_11,M,61.66,NOS/NEC,Not Available,Not Available,Not Available,1356.0,1,-6.336449655001744,Low
+UPENN-GBM-00193_11,F,71.23,Wildtype,Not Available,Not Available,N,12.0,1,-5.793180186632413,Intermediate
+UPENN-GBM-00194_11,F,59.3,NOS/NEC,Not Available,Not Available,Y,250.0,1,-6.384094998946474,Low
+UPENN-GBM-00195_11,M,79.51,NOS/NEC,Not Available,Not Available,Y,168.0,1,-6.018531025594985,Low
+UPENN-GBM-00196_11,F,86.21,NOS/NEC,Not Available,Not Available,Y,21.0,1,-5.10646338702994,High
+UPENN-GBM-00197_11,M,50.03,Wildtype,Methylated,Not Available,Y,1227.0,1,-6.068187085182053,Low
+UPENN-GBM-00198_11,M,52.61,Wildtype,Not Available,Not Available,Y,1008.0,1,-5.939156185559479,Low
+UPENN-GBM-00199_11,F,43.97,NOS/NEC,Not Available,Not Available,Not Available,591.0,1,-6.20647797118214,Low
+UPENN-GBM-00200_11,M,82.36,NOS/NEC,Not Available,Not Available,Y,122.0,1,-5.37776460318806,High
+UPENN-GBM-00202_11,M,79.27,NOS/NEC,Not Available,Not Available,Y,346.0,1,-6.1418288772855725,Low
+UPENN-GBM-00203_11,M,59.44,NOS/NEC,Not Available,Not Available,Y,122.0,1,-5.5438623810868,Intermediate
+UPENN-GBM-00204_11,M,54.24,Wildtype,Not Available,Not Available,Y,374.0,1,-5.898757301927895,Intermediate
+UPENN-GBM-00205_11,F,83.59,NOS/NEC,Not Available,Not Available,Y,277.0,1,-4.496124327777229,High
+UPENN-GBM-00206_11,F,64.24,Wildtype,Not Available,Not Available,Y,586.0,1,-5.889310685420322,Intermediate
+UPENN-GBM-00207_11,F,61.71,Wildtype,Not Available,Not Available,Y,301.0,1,-5.934627639086332,Low
+UPENN-GBM-00208_11,M,45.87,Wildtype,Not Available,Not Available,Y,622.0,1,-5.87852677313533,Intermediate
+UPENN-GBM-00209_11,F,68.42,Wildtype,Not Available,Not Available,N,1420.0,1,-6.295662217160795,Low
+UPENN-GBM-00210_11,M,53.95,Wildtype,Not Available,Not Available,Y,3.0,1,-6.664333111019015,Low
+UPENN-GBM-00211_11,M,73.03,Wildtype,Not Available,Not Available,Y,2307.0,1,-5.47640406818768,High
+UPENN-GBM-00212_11,M,85.74,Wildtype,Not Available,Not Available,Y,485.0,1,-5.506783058592931,Intermediate
+UPENN-GBM-00213_11,M,76.37,NOS/NEC,Not Available,Not Available,Y,73.0,1,-5.648232487209242,Intermediate
+UPENN-GBM-00214_11,M,74.52,NOS/NEC,Not Available,Not Available,Y,505.0,1,-5.457822131922311,High
+UPENN-GBM-00215_11,M,65.07,NOS/NEC,Not Available,Not Available,Y,155.0,1,-5.575143002883797,Intermediate
+UPENN-GBM-00216_11,F,59.29,NOS/NEC,Not Available,Not Available,Y,167.0,1,-6.020732109270317,Low
+UPENN-GBM-00217_11,M,73.29,NOS/NEC,Not Available,Not Available,Y,393.0,1,-5.899122019809378,Intermediate
+UPENN-GBM-00218_11,F,77.97,Wildtype,Not Available,Not Available,Y,151.0,1,-5.823212540115656,Intermediate
+UPENN-GBM-00219_11,M,67.31,Wildtype,Not Available,Not Available,Y,453.0,1,-6.048559869229268,Low
+UPENN-GBM-00220_11,F,62.99,NOS/NEC,Not Available,Not Available,Not Available,925.0,1,-4.598175479093421,High
+UPENN-GBM-00221_11,F,76.69,Wildtype,Not Available,Not Available,Y,583.0,1,-6.20734688518269,Low
+UPENN-GBM-00222_11,F,72.67,NOS/NEC,Not Available,Not Available,Y,110.0,1,-5.918709794466345,Intermediate
+UPENN-GBM-00223_11,F,69.33,NOS/NEC,Not Available,Not Available,Y,230.0,1,-5.226899978650318,High
+UPENN-GBM-00224_11,F,49.31,Wildtype,Not Available,Not Available,Y,438.0,1,-6.111733089237362,Low
+UPENN-GBM-00225_11,M,83.54,NOS/NEC,Not Available,Not Available,Y,16.0,1,-5.684238282239609,Intermediate
+UPENN-GBM-00226_11,M,56.3,Wildtype,Not Available,Not Available,Y,182.0,1,-6.174935142683962,Low
+UPENN-GBM-00227_11,F,53.5,Wildtype,Not Available,Not Available,Y,138.0,1,-5.5673522333425005,Intermediate
+UPENN-GBM-00228_11,M,47.2,Wildtype,Not Available,Not Available,Y,379.0,1,-5.639714430043581,Intermediate
+UPENN-GBM-00230_11,F,72.28,Wildtype,Not Available,Not Available,Y,78.0,1,-5.795874193685125,Intermediate
+UPENN-GBM-00231_11,M,67.83,Wildtype,Not Available,Not Available,Y,370.0,1,-5.9518112304886985,Low
+UPENN-GBM-00232_11,F,75.64,Wildtype,Not Available,Not Available,N,187.0,1,-5.758618206388461,Intermediate
+UPENN-GBM-00233_11,F,63.82,Wildtype,Not Available,Not Available,Y,1039.0,1,-5.901393208612704,Intermediate
+UPENN-GBM-00234_11,M,62.82,Wildtype,Not Available,Not Available,N,370.0,1,-5.32514572269262,High
+UPENN-GBM-00235_11,F,80.6,Wildtype,Indeterminate,Not Available,N,253.0,1,-5.297825493336619,High
+UPENN-GBM-00236_11,F,76.22,Wildtype,Not Available,Not Available,N,480.0,1,-5.631202909222214,Intermediate
+UPENN-GBM-00237_11,M,63.62,Wildtype,Not Available,Not Available,N,200.0,1,-5.530651560266996,Intermediate
+UPENN-GBM-00238_11,F,65.89,Wildtype,Not Available,Not Available,Y,1148.0,1,-4.990886818940833,High
+UPENN-GBM-00239_11,F,80.89,Wildtype,Not Available,Not Available,N,159.0,1,-5.479111803108131,High
+UPENN-GBM-00240_11,M,85.88,Wildtype,Methylated,Not Available,Y,78.0,1,-4.899657602362653,High
+UPENN-GBM-00241_11,F,71.43,Wildtype,Not Available,Not Available,Y,325.0,1,-6.186565504636852,Low
+UPENN-GBM-00242_11,F,55.7,Wildtype,Not Available,90,N,276.0,1,-6.020857886099756,Low
+UPENN-GBM-00243_11,F,66.43,Wildtype,Not Available,80,Y,419.0,1,-5.63197703771671,Intermediate
+UPENN-GBM-00244_11,M,59.75,Wildtype,Unmethylated,Not Available,N,420.0,1,-6.005290661037471,Low
+UPENN-GBM-00245_11,F,63.42,Wildtype,Indeterminate,Not Available,Y,533.0,1,-6.145761887314471,Low
+UPENN-GBM-00246_11,M,75.06,Wildtype,Unmethylated,80,N,51.0,1,-5.430224052865567,High
+UPENN-GBM-00247_11,F,63.91,Wildtype,Not Available,80,N,201.0,1,-5.291135260568626,High
+UPENN-GBM-00248_11,F,45.71,Wildtype,Not Available,Not Available,Y,6160.0,0,-6.347767252117775,Low
+UPENN-GBM-00249_11,F,28.2,Mutated,Not Available,Not Available,Y,1791.0,1,-6.1361258218405,Low
+UPENN-GBM-00250_11,F,59.79,Wildtype,Not Available,Not Available,Y,460.0,1,-5.99969548169616,Low
+UPENN-GBM-00251_11,F,75.67,Wildtype,Not Available,Not Available,Not Available,167.0,1,-5.574258754612275,Intermediate
+UPENN-GBM-00252_11,F,67.86,NOS/NEC,Not Available,Not Available,N,443.0,1,-5.711624368390802,Intermediate
+UPENN-GBM-00253_11,F,86.95,NOS/NEC,Not Available,Not Available,Y,349.0,1,-4.7825868275002446,High
+UPENN-GBM-00254_11,M,57.08,Wildtype,Not Available,Not Available,Not Available,400.0,1,-6.056128189704586,Low
+UPENN-GBM-00255_11,F,64.86,NOS/NEC,Not Available,Not Available,N,80.0,1,-5.392755672142557,High
+UPENN-GBM-00256_11,F,67.2,NOS/NEC,Not Available,Not Available,N,115.0,1,-5.547703314411094,Intermediate
+UPENN-GBM-00257_11,M,51.04,Wildtype,Not Available,Not Available,Y,136.0,1,-6.129425186089323,Low
+UPENN-GBM-00258_11,M,50.71,NOS/NEC,Not Available,Not Available,Y,5977.0,0,-6.603079692860881,Low
+UPENN-GBM-00259_11,F,80.31,Wildtype,Not Available,Not Available,Y,193.0,1,-5.758070583640834,Intermediate
+UPENN-GBM-00260_11,F,86.64,Wildtype,Methylated,90,N,106.0,1,-4.8075351294550925,High
+UPENN-GBM-00261_11,M,75.88,Wildtype,Indeterminate,Not Available,Y,48.0,1,-4.867721603016868,High
+UPENN-GBM-00262_11,M,70.75,Wildtype,Unmethylated,Not Available,Y,580.0,1,-5.809169072560303,Intermediate
+UPENN-GBM-00263_11,M,66.23,Wildtype,Methylated,Not Available,Y,796.0,1,-5.691767426171444,Intermediate
+UPENN-GBM-00264_11,F,61.82,Wildtype,Methylated,90,N,1145.0,1,-5.573005280311274,Intermediate
+UPENN-GBM-00265_11,M,53.08,Wildtype,Indeterminate,Not Available,Y,1062.0,1,-5.472559927333752,High
+UPENN-GBM-00266_11,F,66.84,Wildtype,Not Available,Not Available,N,390.0,1,-5.058096310597964,High
+UPENN-GBM-00267_11,F,55.13,Wildtype,Unmethylated,Not Available,Y,537.0,1,-5.82017525229908,Intermediate
+UPENN-GBM-00268_11,F,82.8,Wildtype,Indeterminate,Not Available,N,20.0,1,-5.061510929693293,High
+UPENN-GBM-00269_11,M,56.21,Wildtype,Methylated,Not Available,Y,3743.0,0,-6.207567639244551,Low
+UPENN-GBM-00270_11,F,64.67,Wildtype,Not Available,Not Available,Y,58.0,1,-6.45944593562001,Low
+UPENN-GBM-00271_11,M,53.83,NOS/NEC,Not Available,Not Available,Y,473.0,1,-5.575984299435527,Intermediate
+UPENN-GBM-00272_11,M,50.57,NOS/NEC,Not Available,Not Available,Not Available,739.0,1,-5.906978298756975,Intermediate
+UPENN-GBM-00273_11,M,76.8,NOS/NEC,Not Available,Not Available,Not Available,598.0,1,-5.761961295092101,Intermediate
+UPENN-GBM-00274_11,M,41.2,Wildtype,Not Available,Not Available,Y,1021.0,1,-6.376214951886122,Low
+UPENN-GBM-00275_11,M,46.9,Wildtype,Not Available,Not Available,Y,454.0,1,-5.356460391832692,High
+UPENN-GBM-00276_11,M,18.65,NOS/NEC,Not Available,Not Available,Y,4491.0,0,-6.519912899527065,Low
+UPENN-GBM-00277_11,M,55.68,Wildtype,Not Available,Not Available,Y,403.0,1,-6.125621887967108,Low
+UPENN-GBM-00278_11,F,63.42,Wildtype,Not Available,Not Available,N,437.0,1,-6.225359641784413,Low
+UPENN-GBM-00279_11,M,68.34,Wildtype,Not Available,Not Available,Y,655.0,1,-6.71513774316157,Low
+UPENN-GBM-00280_11,M,57.12,Wildtype,Not Available,Not Available,Y,538.0,1,-5.835108289516339,Intermediate
+UPENN-GBM-00281_11,F,69.39,Wildtype,Not Available,Not Available,Y,550.0,1,-5.616367521321686,Intermediate
+UPENN-GBM-00282_11,M,68.54,Wildtype,Unmethylated,Not Available,N,363.0,1,-4.466497859642092,High
+UPENN-GBM-00283_11,M,81.0,NOS/NEC,Not Available,Not Available,Y,352.0,1,-5.240152140059128,High
+UPENN-GBM-00284_11,F,82.87,Wildtype,Indeterminate,60,N,77.0,1,-5.441627761183529,High
+UPENN-GBM-00285_11,F,59.98,Wildtype,Not Available,Not Available,N,427.0,1,-5.197502960101248,High
+UPENN-GBM-00286_11,M,81.78,Wildtype,Not Available,Not Available,N,429.0,1,-5.466047270184416,High
+UPENN-GBM-00287_11,M,50.93,Mutated,Methylated,Not Available,Y,781.0,1,-5.630857903052455,Intermediate
+UPENN-GBM-00288_11,M,79.63,Wildtype,Not Available,Not Available,N,31.0,1,-5.505590939409155,High
+UPENN-GBM-00289_11,F,28.83,Mutated,Indeterminate,Not Available,Y,445.0,1,-6.654009261512212,Low
+UPENN-GBM-00290_11,F,82.36,Wildtype,Unmethylated,90,Y,409.0,1,-4.963225021660313,High
+UPENN-GBM-00291_11,M,58.61,Wildtype,Not Available,Not Available,N,530.0,1,-5.23554727737125,High
+UPENN-GBM-00292_11,M,83.48,NOS/NEC,Not Available,Not Available,N,29.0,1,-5.563454657778591,Intermediate
+UPENN-GBM-00293_11,M,60.4,NOS/NEC,Not Available,Not Available,N,127.0,1,-5.624906041405714,Intermediate
+UPENN-GBM-00294_11,F,60.37,Wildtype,Unmethylated,Not Available,N,112.0,1,-5.431041849276364,High
+UPENN-GBM-00295_11,M,65.19,Wildtype,Indeterminate,Not Available,Y,696.0,1,-5.775396833300944,Intermediate
+UPENN-GBM-00296_11,M,72.15,Wildtype,Not Available,Not Available,N,326.0,1,-5.776362972729279,Intermediate
+UPENN-GBM-00297_11,M,49.03,NOS/NEC,Not Available,Not Available,N,466.0,1,-5.750577602490577,Intermediate
+UPENN-GBM-00298_11,M,71.07,NOS/NEC,Not Available,Not Available,N,186.0,1,-5.66687556298485,Intermediate
+UPENN-GBM-00299_11,M,43.9,NOS/NEC,Not Available,Not Available,Y,148.0,1,-7.180668305819216,Low
+UPENN-GBM-00301_11,M,58.18,Wildtype,Unmethylated,Not Available,Y,653.0,1,-5.97786798107319,Low
+UPENN-GBM-00302_11,M,59.99,Wildtype,Methylated,Not Available,Y,1451.0,1,-6.171106842324099,Low
+UPENN-GBM-00303_11,F,78.58,Wildtype,Not Available,Not Available,Y,658.0,1,-5.69578245146336,Intermediate
+UPENN-GBM-00304_11,M,71.06,Wildtype,Unmethylated,Not Available,N,428.0,1,-5.322520936309538,High
+UPENN-GBM-00305_11,M,76.88,NOS/NEC,Not Available,Not Available,N,92.0,1,-5.162192037915856,High
+UPENN-GBM-00306_11,M,51.81,Wildtype,Not Available,Not Available,Not Available,165.0,1,-5.848589716438266,Intermediate
+UPENN-GBM-00307_11,F,57.03,Wildtype,Not Available,Not Available,N,412.0,1,-5.508837868153437,Intermediate
+UPENN-GBM-00308_11,M,65.76,Wildtype,Not Available,90,Y,205.0,1,-5.207849302096785,High
+UPENN-GBM-00309_11,M,39.19,NOS/NEC,Not Available,Not Available,Not Available,1034.0,1,-6.6486347760310345,Low
+UPENN-GBM-00310_11,F,75.43,Wildtype,Methylated,Not Available,Y,75.0,1,-5.377706134016442,High
+UPENN-GBM-00311_11,F,73.14,Wildtype,Not Available,Not Available,Y,489.0,1,-4.899427722578954,High
+UPENN-GBM-00312_11,M,57.99,Wildtype,Unmethylated,Not Available,Y,334.0,1,-6.075591619516383,Low
+UPENN-GBM-00313_11,M,76.94,NOS/NEC,Not Available,Not Available,N,1723.0,1,-5.272049286102413,High
+UPENN-GBM-00314_11,M,56.39,Wildtype,Not Available,Not Available,Y,1535.0,1,-6.12935286714442,Low
+UPENN-GBM-00316_11,M,61.42,Wildtype,Unmethylated,Not Available,N,98.0,1,-6.161092366896053,Low
+UPENN-GBM-00317_11,M,84.31,Wildtype,Not Available,Not Available,Y,1130.0,1,-5.121534074766988,High
+UPENN-GBM-00318_11,M,52.52,NOS/NEC,Not Available,Not Available,Y,494.0,1,-5.448998297865902,High
+UPENN-GBM-00319_11,M,42.88,Mutated,Not Available,Not Available,Y,710.0,1,-5.245758066356438,High
+UPENN-GBM-00320_11,F,45.62,Wildtype,Not Available,Not Available,Y,683.0,1,-5.710020952154433,Intermediate
+UPENN-GBM-00321_11,F,85.46,Wildtype,Not Available,30,N,79.0,1,-4.535584066393919,High
+UPENN-GBM-00322_11,F,33.29,Wildtype,Not Available,Not Available,Y,170.0,1,-6.924632806726752,Low
+UPENN-GBM-00323_11,M,65.26,Wildtype,Indeterminate,Not Available,N,121.0,1,-5.817185118459364,Intermediate
+UPENN-GBM-00324_11,M,73.33,Wildtype,Not Available,Not Available,N,185.0,1,-5.583785358258719,Intermediate
+UPENN-GBM-00325_11,F,65.84,Wildtype,Not Available,Not Available,N,368.0,1,-5.949042745305911,Low
+UPENN-GBM-00326_11,M,63.31,NOS/NEC,Not Available,Not Available,Not Available,125.0,1,-4.9637828333747365,High
+UPENN-GBM-00327_11,F,82.16,Wildtype,Not Available,Not Available,Y,341.0,1,-5.364158917570138,High
+UPENN-GBM-00328_11,M,57.72,Wildtype,Not Available,Not Available,Y,370.0,1,-5.536131195347249,Intermediate
+UPENN-GBM-00329_11,F,75.2,Wildtype,Not Available,80,N,304.0,1,-5.21078583193351,High
+UPENN-GBM-00330_11,M,86.59,Wildtype,Not Available,Not Available,Y,74.0,1,-5.392958073582648,High
+UPENN-GBM-00331_11,F,63.02,Wildtype,Not Available,Not Available,Y,748.0,1,-6.361667928663549,Low
+UPENN-GBM-00332_11,F,59.47,Wildtype,Indeterminate,80,Y,558.0,1,-5.927471657595369,Low
+UPENN-GBM-00333_11,F,59.2,NOS/NEC,Not Available,Not Available,Y,111.0,1,-6.174556392999308,Low
+UPENN-GBM-00334_11,F,73.05,Wildtype,Indeterminate,Not Available,Not Available,159.0,1,-5.200191158692641,High
+UPENN-GBM-00335_11,M,70.83,Wildtype,Not Available,Not Available,N,282.0,1,-5.773791238657991,Intermediate
+UPENN-GBM-00336_11,F,83.63,Wildtype,Unmethylated,70,Y,13.0,1,-5.215411548680602,High
+UPENN-GBM-00337_11,M,62.34,Wildtype,Not Available,Not Available,Y,385.0,1,-5.606370266644259,Intermediate
+UPENN-GBM-00338_11,M,77.86,Wildtype,Not Available,Not Available,Y,1483.0,1,-5.095629370275599,High
+UPENN-GBM-00339_11,M,71.01,Wildtype,Not Available,Not Available,Y,2068.0,1,-5.584340645577325,Intermediate
+UPENN-GBM-00340_11,F,70.82,Wildtype,Not Available,Not Available,N,325.0,1,-5.800517715626821,Intermediate
+UPENN-GBM-00341_11,M,75.38,Wildtype,Not Available,Not Available,N,355.0,1,-5.7738816782402775,Intermediate
+UPENN-GBM-00342_11,F,59.62,Wildtype,Indeterminate,Not Available,N,60.0,1,-6.264990251918055,Low
+UPENN-GBM-00343_11,F,72.66,Wildtype,Not Available,Not Available,Y,112.0,1,-5.233140094301842,High
+UPENN-GBM-00344_11,M,70.57,Wildtype,Methylated,Not Available,Y,684.0,1,-5.721136666149851,Intermediate
+UPENN-GBM-00345_11,M,58.81,Wildtype,Not Available,Not Available,N,78.0,1,-5.283936942273422,High
+UPENN-GBM-00346_11,M,67.23,Wildtype,Not Available,Not Available,Y,334.0,1,-5.416031744470253,High
+UPENN-GBM-00347_11,M,68.99,Wildtype,Not Available,Not Available,N,182.0,1,-5.695367245387035,Intermediate
+UPENN-GBM-00348_11,M,80.2,Wildtype,Not Available,Not Available,Y,104.0,1,-5.7416793912923705,Intermediate
+UPENN-GBM-00349_11,M,56.82,Wildtype,Not Available,80,N,149.0,1,-5.725534132844216,Intermediate
+UPENN-GBM-00350_11,M,64.78,Wildtype,Methylated,80,Not Available,622.0,1,-6.150313252441398,Low
+UPENN-GBM-00351_11,F,62.48,Wildtype,Methylated,Not Available,Y,2297.0,1,-5.589774347010847,Intermediate
+UPENN-GBM-00352_11,M,42.61,Wildtype,Unmethylated,90,Y,617.0,1,-5.978933780145331,Low
+UPENN-GBM-00353_11,M,61.3,Wildtype,Not Available,Not Available,Y,181.0,1,-6.094344846290085,Low
+UPENN-GBM-00355_11,M,66.0,Wildtype,Not Available,Not Available,N,252.0,1,-5.6538160456962805,Intermediate
+UPENN-GBM-00356_11,M,71.63,Wildtype,Methylated,100,N,996.0,1,-6.397090935443493,Low
+UPENN-GBM-00357_11,F,88.0,Wildtype,Indeterminate,Not Available,N,124.0,1,-5.122053982971226,High
+UPENN-GBM-00358_11,M,83.46,Wildtype,Methylated,Not Available,N,87.0,1,-5.621942446533705,Intermediate
+UPENN-GBM-00359_11,F,78.89,Wildtype,Methylated,Not Available,N,93.0,1,-5.7394949013673,Intermediate
+UPENN-GBM-00360_11,M,57.19,Wildtype,Methylated,Not Available,Y,613.0,1,-5.52205776688195,Intermediate
+UPENN-GBM-00361_11,F,63.87,Wildtype,Not Available,Not Available,N,106.0,1,-5.147335525237267,High
+UPENN-GBM-00362_11,F,78.09,Wildtype,Unmethylated,Not Available,Y,142.0,1,-5.567284421174239,Intermediate
+UPENN-GBM-00363_11,M,65.4,Wildtype,Methylated,90,Y,404.0,1,-6.056761643691334,Low
+UPENN-GBM-00364_11,F,62.63,Wildtype,Not Available,Not Available,Y,383.0,1,-6.171047447123501,Low
+UPENN-GBM-00365_11,M,33.11,Mutated,Indeterminate,Not Available,Y,3226.0,0,-6.320618142615312,Low
+UPENN-GBM-00366_11,F,71.41,Wildtype,Not Available,Not Available,Not Available,213.0,1,-5.303023012563408,High
+UPENN-GBM-00367_11,M,50.86,Wildtype,Unmethylated,Not Available,Y,538.0,1,-5.60425265307661,Intermediate
+UPENN-GBM-00368_11,M,65.34,Wildtype,Unmethylated,90,Y,416.0,1,-5.3743111494752345,High
+UPENN-GBM-00369_11,F,51.75,Wildtype,Unmethylated,90,N,360.0,1,-6.381004072879305,Low
+UPENN-GBM-00370_11,M,68.38,Wildtype,Unmethylated,Not Available,N,443.0,1,-5.539283156227468,Intermediate
+UPENN-GBM-00371_11,M,73.62,Wildtype,Methylated,Not Available,N,240.0,1,-5.478739438692677,High
+UPENN-GBM-00372_11,F,62.16,Wildtype,Not Available,Not Available,N,133.0,1,-5.491987841545498,High
+UPENN-GBM-00373_11,F,45.54,Wildtype,Unmethylated,Not Available,Y,524.0,1,-6.352103943186776,Low
+UPENN-GBM-00374_11,F,66.65,Wildtype,Not Available,60,N,376.0,1,-5.566999666429297,Intermediate
+UPENN-GBM-00375_11,F,54.44,Wildtype,Unmethylated,Not Available,N,319.0,1,-6.107915969900199,Low
+UPENN-GBM-00376_11,M,63.59,Wildtype,Unmethylated,Not Available,Y,730.0,1,-6.288050240001412,Low
+UPENN-GBM-00377_11,F,83.01,Wildtype,Methylated,Not Available,N,589.0,1,-5.701326518290686,Intermediate
+UPENN-GBM-00378_11,M,59.92,Wildtype,Methylated,Not Available,N,451.0,1,-5.363272380553183,High
+UPENN-GBM-00379_11,M,59.66,Wildtype,Unmethylated,Not Available,N,114.0,1,-6.246171521097833,Low
+UPENN-GBM-00380_11,M,56.37,Wildtype,Methylated,Not Available,Y,516.0,1,-6.486235630465524,Low
+UPENN-GBM-00381_11,M,65.53,Wildtype,Methylated,Not Available,N,63.0,1,-5.380797492277842,High
+UPENN-GBM-00382_11,F,67.73,Wildtype,Not Available,Not Available,Y,14.0,1,-6.2204633926348265,Low
+UPENN-GBM-00383_11,M,56.96,Wildtype,Not Available,Not Available,Y,498.0,1,-5.662139316195591,Intermediate
+UPENN-GBM-00384_11,M,63.2,Wildtype,Unmethylated,90,Y,373.0,1,-5.667693738448764,Intermediate
+UPENN-GBM-00385_11,M,57.26,Wildtype,Unmethylated,Not Available,Y,21.0,1,-5.357112435105501,High
+UPENN-GBM-00386_11,F,69.7,Wildtype,Indeterminate,Not Available,Y,216.0,1,-5.248178271884487,High
+UPENN-GBM-00387_11,M,51.81,Wildtype,Unmethylated,90,Y,455.0,1,-5.48271429276898,High
+UPENN-GBM-00388_11,M,74.85,Wildtype,Methylated,90,N,1020.0,1,-7.731996075512917,Low
+UPENN-GBM-00389_11,M,67.91,Wildtype,Not Available,Not Available,Y,114.0,1,-5.713359365338791,Intermediate
+UPENN-GBM-00390_11,M,62.89,Wildtype,Unmethylated,90,N,443.0,1,-5.741872870003951,Intermediate
+UPENN-GBM-00391_11,M,57.63,Wildtype,Unmethylated,90,N,93.0,1,-5.371101619686917,High
+UPENN-GBM-00392_11,M,63.43,Wildtype,Methylated,Not Available,N,1730.0,1,-6.063721020258592,Low
+UPENN-GBM-00393_11,F,68.96,Wildtype,Unmethylated,Not Available,Y,336.0,1,-5.474845004460531,High
+UPENN-GBM-00394_11,F,56.16,Wildtype,Not Available,Not Available,Y,322.0,1,-5.415887759041127,High
+UPENN-GBM-00395_11,M,65.52,Wildtype,Methylated,Not Available,N,2578.0,1,-4.204127262691469,High
+UPENN-GBM-00396_11,M,47.58,Wildtype,Not Available,90,Y,341.0,1,-6.075841673906727,Low
+UPENN-GBM-00398_11,M,69.36,Wildtype,Unmethylated,Not Available,Y,342.0,1,-6.077551343965515,Low
+UPENN-GBM-00399_11,M,60.67,Wildtype,Methylated,Not Available,Y,338.0,1,-5.856670589226162,Intermediate
+UPENN-GBM-00400_11,F,83.43,Wildtype,Not Available,100,N,480.0,1,-5.043276040655843,High
+UPENN-GBM-00401_11,F,65.75,Wildtype,Methylated,Not Available,Y,635.0,1,-5.602592848363938,Intermediate
+UPENN-GBM-00402_11,F,64.16,Wildtype,Unmethylated,Not Available,N,503.0,1,-5.251436084458495,High
+UPENN-GBM-00403_11,M,68.19,Wildtype,Methylated,Not Available,N,191.0,1,0.4971803415519726,High
+UPENN-GBM-00404_11,M,66.36,Wildtype,Methylated,40,Y,688.0,1,-5.963500438892172,Low
+UPENN-GBM-00405_11,F,66.34,Wildtype,Unmethylated,90,Y,57.0,1,-4.718043943793959,High
+UPENN-GBM-00406_11,M,71.33,Wildtype,Methylated,90,N,355.0,1,-5.812725091859086,Intermediate
+UPENN-GBM-00407_11,M,66.52,Wildtype,Methylated,Not Available,Y,201.0,1,-5.415041285508536,High
+UPENN-GBM-00408_11,F,59.47,Wildtype,Unmethylated,Not Available,Y,565.0,1,-5.4477876271945,High
+UPENN-GBM-00409_11,F,72.71,Wildtype,Methylated,80,Y,510.0,1,-4.986866292511428,High
+UPENN-GBM-00410_11,M,47.9,Wildtype,Unmethylated,Not Available,N,423.0,1,-5.731574128992369,Intermediate
+UPENN-GBM-00411_11,M,52.12,Wildtype,Unmethylated,70,Y,531.0,1,-5.735140708389697,Intermediate
+UPENN-GBM-00412_11,M,63.11,Wildtype,Methylated,100,N,862.0,1,-5.357679136546854,High
+UPENN-GBM-00413_11,M,48.47,Wildtype,Unmethylated,90,Y,827.0,1,-5.932777467782187,Low
+UPENN-GBM-00414_11,M,82.67,Wildtype,Methylated,Not Available,Y,249.0,1,-5.937547897338514,Low
+UPENN-GBM-00415_11,F,62.53,Wildtype,Unmethylated,Not Available,Y,100.0,1,-5.433926208245328,High
+UPENN-GBM-00416_11,F,37.53,Wildtype,Unmethylated,Not Available,Y,2675.0,0,-5.748467123364889,Intermediate
+UPENN-GBM-00417_11,F,59.76,Wildtype,Indeterminate,Not Available,Y,1863.0,1,-5.899757903303576,Intermediate
+UPENN-GBM-00418_11,F,49.61,Wildtype,Methylated,Not Available,Y,1410.0,1,-5.672105504374886,Intermediate
+UPENN-GBM-00419_11,M,59.89,Wildtype,Unmethylated,Not Available,N,518.0,1,-5.628584004560938,Intermediate
+UPENN-GBM-00420_11,F,63.36,Wildtype,Methylated,Not Available,Y,1941.0,1,-6.527559735445466,Low
+UPENN-GBM-00421_11,M,60.7,Wildtype,Unmethylated,Not Available,N,765.0,1,-5.65703523205866,Intermediate
+UPENN-GBM-00422_11,M,67.7,Wildtype,Not Available,Not Available,Y,2792.0,0,-5.855957503949534,Intermediate
+UPENN-GBM-00423_11,F,77.45,Wildtype,Methylated,Not Available,Y,303.0,1,-5.558618784116772,Intermediate
+UPENN-GBM-00425_11,M,74.89,Wildtype,Methylated,Not Available,N,2930.0,0,-5.165051060908889,High
+UPENN-GBM-00426_11,M,55.17,Wildtype,Unmethylated,90,Y,820.0,1,-6.405511776000813,Low
+UPENN-GBM-00427_11,F,73.15,Wildtype,Not Available,Not Available,N,136.0,1,-5.973806919423169,Low
+UPENN-GBM-00428_11,M,64.76,Wildtype,Unmethylated,Not Available,N,374.0,1,-5.86080895436034,Intermediate
+UPENN-GBM-00429_11,M,73.66,Wildtype,Not Available,80,N,166.0,1,-5.5694676946946124,Intermediate
+UPENN-GBM-00430_11,F,53.04,Wildtype,Methylated,Not Available,Y,2808.0,0,-6.336203705152728,Low
+UPENN-GBM-00431_11,F,79.94,Wildtype,Unmethylated,Not Available,Y,125.0,1,-5.304644216128859,High
+UPENN-GBM-00432_11,F,60.63,Wildtype,Unmethylated,Not Available,Y,582.0,1,-5.268534506099119,High
+UPENN-GBM-00433_11,M,45.23,Wildtype,Not Available,Not Available,Y,626.0,1,-5.712938085677688,Intermediate
+UPENN-GBM-00434_11,F,66.18,Wildtype,Unmethylated,Not Available,N,70.0,1,-5.248075619319544,High
+UPENN-GBM-00435_11,F,56.94,Wildtype,Unmethylated,Not Available,Not Available,205.0,1,-5.84456831991247,Intermediate
+UPENN-GBM-00436_11,F,67.09,Wildtype,Unmethylated,Not Available,Y,389.0,1,-5.179020413869402,High
+UPENN-GBM-00437_11,F,53.02,Wildtype,Indeterminate,Not Available,N,82.0,1,-6.268334587289207,Low
+UPENN-GBM-00438_11,M,81.77,Wildtype,Methylated,Not Available,Y,117.0,1,-5.008500160923402,High
+UPENN-GBM-00439_11,F,47.21,Wildtype,Methylated,Not Available,N,264.0,1,-5.65883277512544,Intermediate
+UPENN-GBM-00440_11,M,54.22,Wildtype,Not Available,Not Available,Y,1570.0,1,-5.966422653309451,Low
+UPENN-GBM-00441_11,M,65.03,Wildtype,Not Available,Not Available,N,619.0,1,-5.728454173768385,Intermediate
+UPENN-GBM-00442_11,F,80.36,Wildtype,Methylated,60,N,90.0,1,-5.2798074442852805,High
+UPENN-GBM-00443_11,M,78.4,Wildtype,Methylated,Not Available,N,60.0,1,-5.1964889236547815,High
+UPENN-GBM-00445_11,F,60.23,Wildtype,Methylated,Not Available,Y,284.0,1,-5.519232058010967,Intermediate
+UPENN-GBM-00446_11,F,67.67,Wildtype,Methylated,Not Available,Y,831.0,1,-5.48382538415925,High
+UPENN-GBM-00447_11,M,78.7,Wildtype,Unmethylated,Not Available,Y,248.0,1,-5.50594874476599,High
+UPENN-GBM-00448_11,M,62.34,Wildtype,Unmethylated,Not Available,Y,288.0,1,-5.410625911636405,High
+UPENN-GBM-00449_11,M,48.97,Wildtype,Unmethylated,80,N,742.0,1,-6.483219921546957,Low
+UPENN-GBM-00450_11,M,59.37,Wildtype,Not Available,Not Available,Y,764.0,1,-6.118954503629452,Low
+UPENN-GBM-00451_11,F,64.83,Wildtype,Indeterminate,Not Available,Not Available,2309.0,0,-6.048672653668032,Low
+UPENN-GBM-00452_11,M,53.19,Wildtype,Unmethylated,70,Y,680.0,1,-6.574964894215231,Low
+UPENN-GBM-00453_11,M,69.45,Wildtype,Methylated,Not Available,Y,1052.0,1,-5.368864233595322,High
+UPENN-GBM-00454_11,F,71.65,Wildtype,Unmethylated,80,N,136.0,1,-5.222561890538644,High
+UPENN-GBM-00455_11,M,60.82,Wildtype,Methylated,Not Available,N,516.0,1,-5.752419965914102,Intermediate
+UPENN-GBM-00456_11,M,63.99,Wildtype,Unmethylated,Not Available,N,149.0,1,-4.554432466064235,High
+UPENN-GBM-00457_11,M,66.58,Wildtype,Unmethylated,Not Available,N,1299.0,1,-6.010657466916009,Low
+UPENN-GBM-00458_11,M,57.8,Wildtype,Unmethylated,Not Available,Y,575.0,1,-5.4674915562794615,High
+UPENN-GBM-00459_11,M,38.9,Wildtype,Unmethylated,Not Available,Y,693.0,1,-6.5261876472137885,Low
+UPENN-GBM-00460_11,M,61.94,Wildtype,Unmethylated,Not Available,N,620.0,1,-4.867187148980065,High
+UPENN-GBM-00461_11,M,64.1,Wildtype,Methylated,Not Available,Y,1255.0,1,-6.471495486363638,Low
+UPENN-GBM-00463_11,M,65.97,Wildtype,Unmethylated,Not Available,N,738.0,1,-5.900295501694746,Intermediate
+UPENN-GBM-00464_11,F,25.57,Wildtype,Unmethylated,Not Available,Y,479.0,1,-6.370138237277376,Low
+UPENN-GBM-00465_11,M,58.92,Wildtype,Not Available,Not Available,Y,1208.0,1,-5.917086631985246,Intermediate
+UPENN-GBM-00466_11,M,73.59,Wildtype,Not Available,Not Available,Y,651.0,1,-5.0767976083194375,High
+UPENN-GBM-00467_11,M,55.42,Wildtype,Not Available,Not Available,N,251.0,1,-6.0990190530641,Low
+UPENN-GBM-00468_11,M,79.32,Wildtype,Not Available,Not Available,Not Available,196.0,1,-5.232225362268115,High
+UPENN-GBM-00469_11,F,51.54,Wildtype,Methylated,Not Available,Y,578.0,1,-6.501021257152403,Low
+UPENN-GBM-00470_11,M,60.59,Wildtype,Unmethylated,Not Available,Y,316.0,1,-5.340400622680432,High
+UPENN-GBM-00471_11,M,69.2,Wildtype,Unmethylated,Not Available,N,114.0,1,-4.600342480997098,High
+UPENN-GBM-00472_11,F,58.86,Wildtype,Not Available,Not Available,Y,1279.0,1,-5.879849864848013,Intermediate
+UPENN-GBM-00473_11,F,20.74,Wildtype,Unmethylated,Not Available,N,36.0,1,-6.215358344872309,Low
+UPENN-GBM-00474_11,M,67.63,Wildtype,Methylated,Not Available,N,692.0,1,-5.083719727694282,High
+UPENN-GBM-00475_11,M,62.74,Wildtype,Unmethylated,Not Available,N,44.0,1,-6.034382521817632,Low
+UPENN-GBM-00476_11,M,60.63,Wildtype,Unmethylated,Not Available,Y,516.0,1,-5.513376405389169,Intermediate
+UPENN-GBM-00477_11,M,55.09,Wildtype,Not Available,Not Available,Y,1323.0,1,-6.416610603109973,Low
+UPENN-GBM-00478_11,M,63.03,Wildtype,Not Available,Not Available,N,117.0,1,-5.7917044840449154,Intermediate
+UPENN-GBM-00479_11,F,64.28,Wildtype,Unmethylated,Not Available,Not Available,168.0,1,-5.55486727962585,Intermediate
+UPENN-GBM-00480_11,M,45.97,Wildtype,Unmethylated,Not Available,Y,256.0,1,-6.178790541932617,Low
+UPENN-GBM-00481_11,F,51.23,Wildtype,Methylated,Not Available,Y,601.0,1,-5.569784056263327,Intermediate
+UPENN-GBM-00482_11,F,48.71,Wildtype,Unmethylated,Not Available,Y,610.0,1,-5.699994691819168,Intermediate
+UPENN-GBM-00483_11,F,61.02,Wildtype,Unmethylated,Not Available,N,192.0,1,-6.052658778157984,Low
+UPENN-GBM-00484_11,F,61.05,Wildtype,Unmethylated,Not Available,Y,902.0,1,-5.027132902223615,High
+UPENN-GBM-00485_11,F,25.7,Mutated,Not Available,Not Available,N,1582.0,1,-6.042598554425115,Low
+UPENN-GBM-00486_11,F,71.68,Wildtype,Unmethylated,Not Available,Y,371.0,1,-5.59588201708627,Intermediate
+UPENN-GBM-00487_11,M,60.38,Wildtype,Unmethylated,Not Available,N,395.0,1,-6.578651216981395,Low
+UPENN-GBM-00488_11,M,64.91,Wildtype,Methylated,Not Available,Y,370.0,1,-4.591289024661329,High
+UPENN-GBM-00489_11,M,68.86,Wildtype,Unmethylated,Not Available,Y,175.0,1,-5.821417112406147,Intermediate
+UPENN-GBM-00490_11,M,74.58,Wildtype,Unmethylated,Not Available,Not Available,821.0,1,-5.426970431269033,High
+UPENN-GBM-00491_11,F,65.25,Wildtype,Not Available,Not Available,Not Available,16.0,1,-5.575251423453683,Intermediate
+UPENN-GBM-00492_11,F,56.25,Wildtype,Unmethylated,Not Available,Y,397.0,1,-5.966241762095798,Low
+UPENN-GBM-00493_11,F,70.49,Wildtype,Unmethylated,Not Available,Y,482.0,1,-5.771972342130578,Intermediate
+UPENN-GBM-00494_11,M,51.56,Wildtype,Methylated,Not Available,N,480.0,1,-5.754495653557986,Intermediate
+UPENN-GBM-00495_11,M,67.92,Wildtype,Unmethylated,Not Available,N,483.0,1,-5.4006566776296125,High
+UPENN-GBM-00496_11,F,54.26,Wildtype,Methylated,Not Available,Y,681.0,1,-6.464683977032504,Low
+UPENN-GBM-00497_11,M,45.31,Wildtype,Not Available,Not Available,Y,859.0,1,-6.420213945523957,Low
+UPENN-GBM-00498_11,F,57.61,Wildtype,Methylated,Not Available,N,493.0,1,-4.8606315924979056,High
+UPENN-GBM-00499_11,M,75.08,Wildtype,Unmethylated,Not Available,N,648.0,1,-5.478732022890242,High
+UPENN-GBM-00500_11,F,62.97,Wildtype,Unmethylated,Not Available,Y,596.0,1,-5.234756743573978,High
+UPENN-GBM-00501_11,M,77.52,Wildtype,Not Available,Not Available,N,1025.0,1,-5.930314134109703,Low
+UPENN-GBM-00502_11,F,22.79,Wildtype,Unmethylated,Not Available,Y,99.0,1,-5.543674378332645,Intermediate
+UPENN-GBM-00503_11,F,23.61,Wildtype,Not Available,Not Available,Y,2489.0,0,-6.296564476705652,Low
+UPENN-GBM-00504_11,M,48.81,Wildtype,Methylated,Not Available,N,1125.0,1,-5.927112324379978,Low
+UPENN-GBM-00505_11,M,69.17,Wildtype,Unmethylated,Not Available,Y,590.0,1,-6.382200232932229,Low
+UPENN-GBM-00506_11,M,49.4,Wildtype,Methylated,Not Available,Y,1722.0,1,-6.4472874027505,Low
+UPENN-GBM-00507_11,M,83.37,Wildtype,Not Available,Not Available,N,187.0,1,-5.298525971214859,High
+UPENN-GBM-00508_11,M,56.07,Wildtype,Unmethylated,Not Available,Not Available,572.0,1,-5.314488817067718,High
+UPENN-GBM-00509_11,F,68.75,Wildtype,Methylated,Not Available,Y,710.0,1,-5.6889785136393325,Intermediate
+UPENN-GBM-00510_11,M,76.2,Wildtype,Not Available,Not Available,N,74.0,1,-5.599684333704466,Intermediate
+UPENN-GBM-00511_11,M,68.57,Wildtype,Not Available,Not Available,Not Available,1335.0,1,-5.764503671061858,Intermediate
+UPENN-GBM-00512_11,M,74.45,Wildtype,Methylated,Not Available,Y,496.0,1,-5.889522807985259,Intermediate
+UPENN-GBM-00513_11,M,76.86,Wildtype,Unmethylated,Not Available,N,50.0,1,-5.476896515341183,High
+UPENN-GBM-00514_11,M,68.67,Wildtype,Methylated,Not Available,Y,1205.0,1,-4.024283128771498,High
+UPENN-GBM-00515_11,M,49.52,Wildtype,Unmethylated,Not Available,Y,170.0,1,-6.009669594011619,Low
+UPENN-GBM-00516_11,F,58.98,Wildtype,Methylated,Not Available,N,188.0,1,-6.059014541182744,Low
+UPENN-GBM-00517_11,M,53.34,Wildtype,Unmethylated,Not Available,N,285.0,1,-5.2428656908809455,High
+UPENN-GBM-00518_11,M,51.47,Wildtype,Methylated,Not Available,N,1201.0,1,-5.487140627233437,High
+UPENN-GBM-00519_11,M,32.93,Wildtype,Unmethylated,Not Available,Y,468.0,1,-6.855986604490058,Low
+UPENN-GBM-00520_11,M,83.61,Wildtype,Methylated,Not Available,N,122.0,1,-5.235216822143281,High
+UPENN-GBM-00521_11,F,64.21,Wildtype,Methylated,Not Available,Y,1050.0,1,-5.519566655778891,Intermediate
+UPENN-GBM-00522_11,M,66.16,Wildtype,Unmethylated,Not Available,N,199.0,1,-5.503333531671538,High
+UPENN-GBM-00523_11,F,60.06,Wildtype,Unmethylated,Not Available,Y,637.0,1,-6.146986852119979,Low
+UPENN-GBM-00524_11,M,72.97,Wildtype,Methylated,Not Available,Y,53.0,1,-5.347471011884032,High
+UPENN-GBM-00525_11,M,76.15,Wildtype,Unmethylated,90,N,157.0,1,-5.4912346104039775,High
+UPENN-GBM-00526_11,F,75.19,Wildtype,Methylated,Not Available,N,32.0,1,-4.980209323078213,High
+UPENN-GBM-00527_11,M,71.76,Wildtype,Unmethylated,80,N,248.0,1,-5.66777603647247,Intermediate
+UPENN-GBM-00528_11,M,43.53,Wildtype,Unmethylated,Not Available,Y,598.0,1,-5.760886774964248,Intermediate
+UPENN-GBM-00529_11,M,73.05,Wildtype,Unmethylated,90,Y,85.0,1,-5.536804487746945,Intermediate
+UPENN-GBM-00530_11,M,60.66,Wildtype,Methylated,Not Available,Y,521.0,1,-5.501059155615186,High
+UPENN-GBM-00531_11,M,78.21,Wildtype,Unmethylated,Not Available,Not Available,448.0,1,-5.5550617851329385,Intermediate
+UPENN-GBM-00532_11,F,56.09,Wildtype,Methylated,Not Available,N,497.0,1,-5.333689849962255,High
+UPENN-GBM-00533_11,F,61.89,Wildtype,Unmethylated,Not Available,Y,784.0,1,-7.338401195902869,Low
+UPENN-GBM-00534_11,F,61.74,Wildtype,Methylated,Not Available,N,707.0,1,-5.072998082247178,High
+UPENN-GBM-00535_11,F,72.25,Wildtype,Unmethylated,60,N,215.0,1,-5.183264132328578,High
+UPENN-GBM-00536_11,M,66.7,Wildtype,Methylated,Not Available,Y,462.0,1,-6.206536928052893,Low
+UPENN-GBM-00537_11,M,77.39,Wildtype,Unmethylated,Not Available,Y,127.0,1,-4.583324514410605,High
+UPENN-GBM-00538_11,M,56.26,Wildtype,Methylated,Not Available,Y,1170.0,1,-5.53728086497579,Intermediate
+UPENN-GBM-00539_11,F,61.42,Wildtype,Methylated,Not Available,N,824.0,1,-5.546122962086278,Intermediate
+UPENN-GBM-00540_11,M,70.81,Wildtype,Methylated,Not Available,N,343.0,1,-5.480886787608181,High
+UPENN-GBM-00541_11,M,52.97,Wildtype,Not Available,Not Available,N,471.0,1,-5.8472846851925,Intermediate
+UPENN-GBM-00542_11,M,65.51,Wildtype,Not Available,Not Available,Y,414.0,1,-5.967450198794956,Low
+UPENN-GBM-00543_11,M,73.86,Wildtype,Not Available,90,N,7.0,1,-5.303634335190822,High
+UPENN-GBM-00544_11,M,73.91,Wildtype,Methylated,Not Available,N,376.0,1,-5.195347955889126,High
+UPENN-GBM-00545_11,F,73.72,Wildtype,Not Available,Not Available,N,37.0,1,-5.333754243616539,High
+UPENN-GBM-00546_11,M,67.11,Wildtype,Methylated,40,N,127.0,1,-5.284469444710445,High
+UPENN-GBM-00547_11,M,67.72,Wildtype,Unmethylated,Not Available,Not Available,121.0,1,-5.194066939037692,High
+UPENN-GBM-00548_11,M,67.5,Wildtype,Not Available,Not Available,N,356.0,1,-5.594933468700374,Intermediate
+UPENN-GBM-00549_11,F,61.33,Wildtype,Unmethylated,90,Y,490.0,1,-5.47720695511159,High
+UPENN-GBM-00550_11,M,72.03,Wildtype,Not Available,Not Available,N,166.0,1,-5.192088842426092,High
+UPENN-GBM-00551_11,M,71.27,Wildtype,Methylated,70,N,376.0,1,-5.515683944602184,Intermediate
+UPENN-GBM-00552_11,M,78.13,Wildtype,Unmethylated,80,N,384.0,1,-5.38041961994746,High
+UPENN-GBM-00553_11,F,59.62,Mutated,Methylated,Not Available,N,1454.0,1,-4.683635198613331,High
+UPENN-GBM-00554_11,M,51.24,Wildtype,Methylated,Not Available,N,376.0,1,-6.33284745955895,Low
+UPENN-GBM-00555_11,M,72.82,Wildtype,Methylated,Not Available,Y,302.0,1,-5.756349925287057,Intermediate
+UPENN-GBM-00556_11,M,73.05,Wildtype,Methylated,Not Available,Y,434.0,1,-5.251712256011047,High
+UPENN-GBM-00557_11,F,59.21,Mutated,Methylated,Not Available,Y,350.0,1,-4.443507412457974,High
+UPENN-GBM-00558_11,F,79.16,Wildtype,Unmethylated,Not Available,Y,430.0,1,-5.649731263924803,Intermediate
+UPENN-GBM-00559_11,F,73.32,Wildtype,Methylated,Not Available,N,449.0,1,-5.443866719455776,High
+UPENN-GBM-00560_11,M,67.95,Wildtype,Unmethylated,80,N,273.0,1,-6.053911433959827,Low
+UPENN-GBM-00561_11,F,72.82,Wildtype,Indeterminate,Not Available,N,80.0,1,-5.265489490667526,High
+UPENN-GBM-00562_11,M,81.42,Wildtype,Unmethylated,Not Available,Y,33.0,1,-5.674074021000214,Intermediate
+UPENN-GBM-00563_11,M,28.11,Wildtype,Unmethylated,Not Available,N,36.0,1,-6.248858147258379,Low
+UPENN-GBM-00564_11,M,36.32,Mutated,Methylated,Not Available,N,1029.0,1,-5.980127097524376,Low
+UPENN-GBM-00565_11,F,58.63,Wildtype,Methylated,Not Available,Not Available,1403.0,1,-6.036331637283881,Low
+UPENN-GBM-00566_11,M,67.77,Wildtype,Methylated,Not Available,Y,2102.0,0,-6.095215446931883,Low
+UPENN-GBM-00567_11,M,38.86,Wildtype,Methylated,Not Available,N,1067.0,1,-6.278741228917372,Low
+UPENN-GBM-00568_11,M,71.62,Wildtype,Methylated,Not Available,Y,1128.0,1,-4.650871462744788,High
+UPENN-GBM-00569_11,M,41.24,Mutated,Methylated,Not Available,N,2061.0,0,-6.191960241826597,Low
+UPENN-GBM-00570_11,M,64.79,Wildtype,Unmethylated,Not Available,Y,259.0,1,-6.002782219799947,Low
+UPENN-GBM-00571_11,F,75.39,NOS/NEC,Not Available,Not Available,N,81.0,1,-5.173812637085596,High
+UPENN-GBM-00572_11,F,74.22,Wildtype,Unmethylated,90,N,104.0,1,-5.295597429669758,High
+UPENN-GBM-00573_11,F,60.73,Wildtype,Not Available,Not Available,N,203.0,1,-4.955862277161373,High
+UPENN-GBM-00574_11,M,76.13,Wildtype,Unmethylated,Not Available,Y,234.0,1,-5.498988392038547,High
+UPENN-GBM-00575_11,F,76.93,Wildtype,Unmethylated,Not Available,Y,153.0,1,-5.308864071773441,High
+UPENN-GBM-00576_11,M,87.59,Wildtype,Unmethylated,Not Available,Y,440.0,1,-4.828309904013305,High
+UPENN-GBM-00577_11,F,64.92,Wildtype,Not Available,Not Available,Y,685.0,1,-5.611295627387844,Intermediate
+UPENN-GBM-00578_11,M,67.87,Wildtype,Methylated,Not Available,N,497.0,1,-5.258673594927444,High
+UPENN-GBM-00579_11,F,58.51,Wildtype,Methylated,Not Available,Not Available,577.0,1,-5.72954623427894,Intermediate
+UPENN-GBM-00580_11,F,68.11,Wildtype,Methylated,Not Available,N,1431.0,1,-6.1747712670450206,Low
+UPENN-GBM-00581_11,M,54.63,Wildtype,Unmethylated,Not Available,Y,324.0,1,-5.574038495479841,Intermediate
+UPENN-GBM-00582_11,M,78.03,Wildtype,Not Available,80,Y,430.0,1,-5.260355891149476,High
+UPENN-GBM-00583_11,M,51.88,Wildtype,Unmethylated,Not Available,N,123.0,1,-4.748387615134485,High
+UPENN-GBM-00584_11,M,75.32,Wildtype,Unmethylated,Not Available,Y,944.0,1,-5.6556859017858345,Intermediate
+UPENN-GBM-00585_11,M,60.48,Wildtype,Unmethylated,Not Available,N,147.0,1,-5.953321000465049,Low
+UPENN-GBM-00586_11,F,70.64,Wildtype,Methylated,Not Available,Y,1921.0,0,-5.450451657736474,High
+UPENN-GBM-00587_11,M,63.68,Wildtype,Unmethylated,Not Available,N,154.0,1,-5.519336272518975,Intermediate
+UPENN-GBM-00588_11,M,61.97,Wildtype,Methylated,Not Available,N,61.0,1,-6.116551813388065,Low
+UPENN-GBM-00589_11,M,80.93,Wildtype,Not Available,Not Available,Y,26.0,1,-4.558890399919967,High
+UPENN-GBM-00590_11,F,69.22,Wildtype,Unmethylated,90,N,297.0,1,-5.754847084968803,Intermediate
+UPENN-GBM-00591_11,M,75.92,Wildtype,Unmethylated,Not Available,Not Available,59.0,1,-5.509416910352867,Intermediate
+UPENN-GBM-00592_11,F,52.33,Mutated,Methylated,Not Available,Y,1579.0,1,-5.781827435851153,Intermediate
+UPENN-GBM-00593_11,M,57.82,Wildtype,Unmethylated,Not Available,N,223.0,1,-5.38251510645507,High
+UPENN-GBM-00594_11,M,52.3,Wildtype,Methylated,80,N,899.0,1,-5.687538818587912,Intermediate
+UPENN-GBM-00595_11,M,69.12,Wildtype,Methylated,Not Available,Not Available,203.0,0,-6.2600942769586645,Low
+UPENN-GBM-00596_11,F,81.95,Wildtype,Unmethylated,60,Not Available,46.0,1,-4.555451199787526,High
+UPENN-GBM-00597_11,F,61.92,Wildtype,Unmethylated,Not Available,Y,381.0,1,-5.81877984022637,Intermediate
+UPENN-GBM-00598_11,F,61.56,Wildtype,Methylated,Not Available,Y,771.0,1,-5.751122813030736,Intermediate
+UPENN-GBM-00599_11,M,60.01,Wildtype,Unmethylated,Not Available,Y,466.0,1,-6.068819764449149,Low
+UPENN-GBM-00600_11,M,51.52,Wildtype,Not Available,Not Available,Y,594.0,1,-6.33977614904072,Low
+UPENN-GBM-00601_11,M,59.69,Wildtype,Not Available,Not Available,Y,435.0,1,-5.931559830145627,Low
+UPENN-GBM-00602_11,M,77.19,Wildtype,Methylated,Not Available,Not Available,252.0,1,-5.283445205121667,High
+UPENN-GBM-00603_11,M,57.72,Wildtype,Not Available,70,N,26.0,0,-4.870862090751591,High
+UPENN-GBM-00604_11,F,62.0,Wildtype,Unmethylated,90,Not Available,234.0,1,-5.9482138323587295,Low
+UPENN-GBM-00605_11,M,60.38,Wildtype,Unmethylated,Not Available,Y,1565.0,1,-5.938678282898019,Low
+UPENN-GBM-00606_11,M,58.12,Wildtype,Methylated,Not Available,Y,1055.0,1,-6.102618933867001,Low
+UPENN-GBM-00607_11,F,68.15,Wildtype,Methylated,Not Available,N,1025.0,1,-6.283902927639502,Low
+UPENN-GBM-00608_11,F,79.9,Wildtype,Methylated,Not Available,N,666.0,1,-4.58753811271916,High
+UPENN-GBM-00609_11,M,29.01,Wildtype,Unmethylated,Not Available,N,138.0,1,-6.799986729754997,Low
+UPENN-GBM-00610_11,M,47.44,Mutated,Not Available,Not Available,Not Available,1770.0,0,-5.742745216310447,Intermediate
+UPENN-GBM-00611_11,M,58.09,Wildtype,Not Available,Not Available,N,551.0,1,-6.967050241075446,Low
