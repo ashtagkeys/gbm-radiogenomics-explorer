@@ -19,6 +19,57 @@ def load_csv(filename: str) -> pd.DataFrame | None:
     return None
 
 
+def find_id_column(df: pd.DataFrame | None) -> str | None:
+    if df is None or df.empty:
+        return None
+    priority_exact = [
+        "subject_id",
+        "patient_id",
+        "case_id",
+        "id",
+        "upenn_id",
+        "subject",
+        "patient",
+    ]
+    lower_map = {col.lower(): col for col in df.columns}
+    for key in priority_exact:
+        if key in lower_map:
+            return lower_map[key]
+    for col in df.columns:
+        low = col.lower()
+        if any(token in low for token in ["id", "subject", "patient", "case", "upenn"]):
+            return col
+    return None
+
+
+def build_combined_subject_record(
+    subject_id: str,
+    tables: dict[str, pd.DataFrame | None],
+) -> tuple[pd.DataFrame, list[str]]:
+    """Merge matching rows for subject_id across all available CSV tables."""
+    merged_row: dict[str, object] = {"Subject_ID": subject_id}
+    matched_files: list[str] = []
+
+    for label, df in tables.items():
+        if df is None or df.empty:
+            continue
+        id_col = find_id_column(df)
+        if id_col is None:
+            continue
+        sub = df[df[id_col].astype(str) == str(subject_id)]
+        if sub.empty:
+            continue
+        matched_files.append(label)
+        row_dict = sub.iloc[0].to_dict()
+        for col, val in row_dict.items():
+            if col == id_col:
+                continue
+            target_col = col if col not in merged_row else f"{col} ({label})"
+            merged_row[target_col] = val
+
+    return pd.DataFrame([merged_row]), matched_files
+
+
 def main():
     st.title("AI-Driven MRI Radiomics & Radiogenomics in Glioblastoma (n = 601)")
     st.caption(
@@ -35,6 +86,29 @@ def main():
     df_comb_oof = load_csv("08_true_full_combined_clinical_radiogenomic_oof.csv")
     df_comb_top = load_csv("08_true_full_combined_top_model_features.csv")
     df_5group = load_csv("08_true_full_full_5group_modality_comparison.csv")
+
+    # Optional broader/raw feature tables if present in cloud_data/
+    optional_subject_tables: dict[str, pd.DataFrame | None] = {
+        "Combined Clinical + Radiogenomic OOF": df_comb_oof,
+        "OOF Survival Risk Scores": df_oof_risk,
+        "Molecular Profiles": df_mol_prof,
+        "Stage 5 Risk & Profiles": df_stage5,
+        "OOF Group Profiles": df_grp_prof,
+    }
+    if CLOUD_DATA_DIR.exists():
+        for csv_path in sorted(CLOUD_DATA_DIR.glob("*.csv")):
+            if csv_path.name not in {
+                "06_true_full_oof_model_metrics.csv",
+                "06_true_full_oof_survival_risk_scores.csv",
+                "07_true_full_oof_top_features.csv",
+                "07_true_full_stage5_risk_and_profiles.csv",
+                "07_true_full_molecular_profiles.csv",
+                "07_true_full_oof_group_profiles.csv",
+                "08_true_full_combined_clinical_radiogenomic_oof.csv",
+                "08_true_full_combined_top_model_features.csv",
+                "08_true_full_full_5group_modality_comparison.csv",
+            }:
+                optional_subject_tables[csv_path.name] = load_csv(csv_path.name)
 
     tab1, tab2, tab3, tab4, tab5 = st.tabs([
         "1. Benchmark & Tertiles",
@@ -80,49 +154,114 @@ def main():
 
     with tab2:
         st.header("2. Subject Lookup")
+        st.caption(
+            "Inspect complete subject-level outcomes, risk scores, clinical/molecular markers, "
+            "and all available features across loaded tables."
+        )
 
-        lookup_source = None
-        if df_comb_oof is not None and df_oof_risk is not None:
-            source_choice = st.radio(
-                "Select subject table:",
-                ["Combined Clinical + Radiogenomic OOF", "OOF Survival Risk Scores"],
-                horizontal=True,
+        # Collect all unique subject IDs across subject-level tables
+        all_ids: list[str] = []
+        seen_ids: set[str] = set()
+        for df in optional_subject_tables.values():
+            id_col = find_id_column(df)
+            if df is not None and id_col is not None:
+                for val in df[id_col].dropna().astype(str).tolist():
+                    if val not in seen_ids:
+                        seen_ids.add(val)
+                        all_ids.append(val)
+
+        if all_ids:
+            query = st.text_input("Search / filter Subject ID:")
+            filtered_ids = (
+                [s for s in all_ids if query.strip().lower() in s.lower()]
+                if query.strip()
+                else all_ids
             )
-            lookup_source = df_comb_oof if source_choice.startswith("Combined") else df_oof_risk
-        elif df_comb_oof is not None:
-            lookup_source = df_comb_oof
-        elif df_oof_risk is not None:
-            lookup_source = df_oof_risk
 
-        if lookup_source is not None:
-            id_cols = [
-                col for col in lookup_source.columns
-                if any(k in col.lower() for k in ["id", "subject", "patient", "case", "upenn"])
-            ]
-            if id_cols:
-                selected_col = id_cols[0]
-                options = lookup_source[selected_col].astype(str).unique().tolist()
-                query = st.text_input(f"Filter by {selected_col} (or pick below):")
-                filtered_options = (
-                    [o for o in options if query.strip().lower() in o.lower()]
-                    if query.strip()
-                    else options
+            if filtered_ids:
+                chosen_id = st.selectbox("Select Subject ID:", filtered_ids)
+                subject_df, matched_sources = build_combined_subject_record(
+                    chosen_id, optional_subject_tables
                 )
-                if filtered_options:
-                    chosen_id = st.selectbox(f"Select {selected_col}:", filtered_options)
-                    matched_rows = lookup_source[lookup_source[selected_col].astype(str) == chosen_id]
-                    st.subheader(f"Subject Record: {chosen_id}")
-                    st.dataframe(matched_rows, use_container_width=True)
-                else:
-                    st.warning("No matching subject ID found for that filter.")
-            else:
-                st.dataframe(lookup_source.head(50), use_container_width=True)
-        else:
-            st.info("Subject-level OOF CSVs (`08_true_full_combined_clinical_radiogenomic_oof.csv` or `06_true_full_oof_survival_risk_scores.csv`) not found in `cloud_data/`.")
 
-        if df_mol_prof is not None:
-            st.subheader("Molecular Profiles Reference (`IDH1`, `MGMT`)")
-            st.dataframe(df_mol_prof.head(50), use_container_width=True)
+                st.write(
+                    f"**Matched Tables ({len(matched_sources)}):** "
+                    + (", ".join(matched_sources) if matched_sources else "None")
+                )
+
+                # Highlight outcome, survival, risk score, and key molecular/clinical fields
+                highlight_keywords = [
+                    "risk",
+                    "score",
+                    "tertile",
+                    "group",
+                    "os_time",
+                    "os_event",
+                    "survival",
+                    "time",
+                    "event",
+                    "idh1",
+                    "mgmt",
+                    "age",
+                    "kps",
+                    "gtr",
+                ]
+                highlight_cols = [
+                    col
+                    for col in subject_df.columns
+                    if col != "Subject_ID"
+                    and any(k in col.lower() for k in highlight_keywords)
+                ]
+
+                if highlight_cols and not subject_df.empty:
+                    st.subheader("Outcomes, Risk Scores & Key Clinical/Molecular Profile")
+                    summary_cols = highlight_cols[:8]
+                    cols_ui = st.columns(min(4, len(summary_cols)))
+                    row_vals = subject_df.iloc[0]
+                    for idx, col_name in enumerate(summary_cols):
+                        val = row_vals[col_name]
+                        display_val = "NA" if pd.isna(val) else str(val)
+                        with cols_ui[idx % len(cols_ui)]:
+                            st.metric(label=col_name, value=display_val)
+
+                # Filter features / fields for the selected subject
+                field_filter = st.text_input(
+                    "Filter subject features/columns by keyword (e.g., risk, os_, FLAIR, T1GD, age, IDH1):"
+                )
+                view_df = subject_df.copy()
+                if field_filter.strip():
+                    kw = field_filter.strip().lower()
+                    keep_cols = ["Subject_ID"] + [
+                        c for c in view_df.columns if c != "Subject_ID" and kw in c.lower()
+                    ]
+                    view_df = view_df[keep_cols]
+
+                st.subheader(
+                    f"Complete Subject Record: {chosen_id} "
+                    f"({max(0, len(view_df.columns) - 1)} fields shown)"
+                )
+                st.dataframe(view_df, use_container_width=True)
+
+                st.subheader("All Features & Values (Vertical Inspector)")
+                inspector_df = (
+                    view_df.T.reset_index()
+                    .rename(columns={"index": "Feature / Variable", 0: "Value"})
+                )
+                st.dataframe(inspector_df, use_container_width=True, height=420)
+
+                csv_bytes = subject_df.to_csv(index=False).encode("utf-8")
+                st.download_button(
+                    label=f"Download Full Record for {chosen_id} (CSV)",
+                    data=csv_bytes,
+                    file_name=f"subject_{chosen_id}_full_record.csv",
+                    mime="text/csv",
+                )
+            else:
+                st.warning("No matching Subject ID found for that filter.")
+        else:
+            st.info(
+                "No subject-level CSVs with a Subject/Patient ID column were found in `cloud_data/`."
+            )
 
     with tab3:
         st.header("3. Sequence & Features")
