@@ -500,8 +500,8 @@ def main():
         st.header("3. Sequence & Features")
         st.markdown(
             """
-- **MRI Sequences:** `T1`, `T2`, `T1GD`, and `FLAIR` paired with tumor sub-compartment masks (including peritumoral/edema `Label 2`) across the `n = 601` UPENN-GBM cohort.
-- **Clinical, Molecular & Survival Variables:** `Age_at_scan_years`, `KPS`, `GTR_over90percent`, `IDH1`, `MGMT`, `os_time_days`, and `os_event`.
+            - **MRI Sequences:** `T1`, `T2`, `T1GD`, and `FLAIR` paired with tumor sub-compartment masks (including peritumoral/edema `Label 2`) across the `n = 601` UPENN-GBM cohort.
+            - **Clinical, Molecular & Survival Variables:** `Age_at_scan_years`, `KPS`, `GTR_over90percent`, `IDH1`, `MGMT`, `os_time_days`, and `os_event`.
             """
         )
 
@@ -665,10 +665,10 @@ def main():
             """
             Use the steps below to run this multi-sequence radiomics and survival pipeline on independent MRI cohorts:
 
-1. **Prepare Co-Registered MRI Scans & Masks:** Assemble co-registered `T1`, `T2`, `T1GD`, and `FLAIR` MRI sequences with consistent tumor segmentation masks (`Label 2` and companion labels), spatial resampling, and intensity normalization.
-2. **Apply Locked PyRadiomics YAML:** Extract radiomic features using the exact reference PyRadiomics YAML parameter file so discretization bin width, filters, and feature definitions stay identical to UPENN-GBM.
-3. **Align Clinical, Molecular & Survival Fields:** Standardize external cohort columns to match `Age_at_scan_years`, `KPS`, `GTR_over90percent`, `IDH1`, `MGMT`, `os_time_days`, and `os_event`, while following dataset governance and licensing terms (such as TCIA CC BY 4.0).
-4. **Run Leakage-Free External Scoring:** Keep preprocessing, feature selection, and harmonization strictly inside training folds—never refitting scalers or selectors on external evaluation targets—and export summary tables to `cloud_data/`.
+            1. **Prepare Co-Registered MRI Scans & Masks:** Assemble co-registered `T1`, `T2`, `T1GD`, and `FLAIR` MRI sequences with consistent tumor segmentation masks (`Label 2` and companion labels), spatial resampling, and intensity normalization.
+            2. **Apply Locked PyRadiomics YAML:** Extract radiomic features using the exact reference PyRadiomics YAML parameter file so discretization bin width, filters, and feature definitions stay identical to UPENN-GBM.
+            3. **Align Clinical, Molecular & Survival Fields:** Standardize external cohort columns to match `Age_at_scan_years`, `KPS`, `GTR_over90percent`, `IDH1`, `MGMT`, `os_time_days`, and `os_event`, while following dataset governance and licensing terms (such as TCIA CC BY 4.0).
+            4. **Run Leakage-Free External Scoring:** Keep preprocessing, feature selection, and harmonization strictly inside training folds—never refitting scalers or selectors on external evaluation targets—and export summary tables to `cloud_data/`.
             """
         )
 
@@ -799,9 +799,14 @@ def main():
 
         st.subheader("Copyable Citation & Reference Block")
         citation_text = (
+            "APA Style:\n"
             "Emmanuel, I. J. (2026). AI-Driven MRI Radiomics and Radiogenomics in Predicting "
             "Glioblastoma Radioresistance: A Developmental Pathway to Precision Radiotherapy "
-            "[MSc Thesis Workflow & Explorer, UPENN-GBM Cohort, n = 601; MRI sequences: T1, T2, T1GD, FLAIR]."
+            "[MSc Thesis Workflow & Explorer, UPENN-GBM Cohort, n = 601; MRI sequences: T1, T2, T1GD, FLAIR].\n\n"
+            "Full Name Reference:\n"
+            "Ifeanyi James Emmanuel (2026). AI-Driven MRI Radiomics and Radiogenomics in Predicting "
+            "Glioblastoma Radioresistance: A Developmental Pathway to Precision Radiotherapy "
+            "(UPENN-GBM Cohort, n = 601; MRI sequences: T1, T2, T1GD, FLAIR)."
         )
         st.code(citation_text, language="text")
 
