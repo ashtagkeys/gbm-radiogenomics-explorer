@@ -97,13 +97,11 @@ def collect_option_candidates(
                     seen.add(clean)
                     found.append(clean)
 
+        # Also scan feature/name/description columns for embedded tokens (e.g., original_glcm, Label 2, FLAIR)
         text_cols = [
             c
             for c in df.columns
-            if any(
-                k in c.lower()
-                for k in ["feature", "name", "term", "desc", "label", "seq", "class", "type"]
-            )
+            if any(k in c.lower() for k in ["feature", "name", "term", "desc", "label", "seq", "class", "type"])
         ]
         for col in text_cols:
             for cell in df[col].dropna().astype(str).tolist():
@@ -113,36 +111,6 @@ def collect_option_candidates(
                         found.append(token)
 
     return found
-
-
-def filter_table_by_token(
-    df: pd.DataFrame | None,
-    token: str,
-    column_hints: list[str],
-) -> pd.DataFrame:
-    """Return rows in df matching token across hinted columns or full row text."""
-    if df is None or df.empty or not token:
-        return pd.DataFrame() if df is None else df.iloc[0:0]
-
-    tok_low = token.strip().lower()
-    hint_cols = [c for c in df.columns if any(h in c.lower() for h in column_hints)]
-
-    if hint_cols:
-        mask = pd.Series(False, index=df.index)
-        for c in hint_cols:
-            mask = (
-                mask
-                | df[c].astype(str).str.strip().str.lower().eq(tok_low)
-                | df[c].astype(str).str.lower().str.contains(tok_low, na=False, regex=False)
-            )
-        return df[mask]
-
-    return df[
-        df.apply(
-            lambda r: r.astype(str).str.lower().str.contains(tok_low, na=False, regex=False).any(),
-            axis=1,
-        )
-    ]
 
 
 def render_independent_option_explorer(
@@ -167,9 +135,30 @@ def render_independent_option_explorer(
 
     matched_frames: list[pd.DataFrame] = []
     matched_sources: list[str] = []
+    sel_low = selected.strip().lower()
 
     for table_label, df in tables:
-        sub = filter_table_by_token(df, selected, exact_column_hints)
+        if df is None or df.empty:
+            continue
+
+        hint_cols = [
+            c for c in df.columns if any(h in c.lower() for h in exact_column_hints)
+        ]
+
+        if hint_cols:
+            col_mask = pd.Series(False, index=df.index)
+            for c in hint_cols:
+                col_mask = col_mask | df[c].astype(str).str.strip().str.lower().eq(sel_low) | df[
+                    c
+                ].astype(str).str.lower().str.contains(sel_low, na=False, regex=False)
+            sub = df[col_mask]
+        else:
+            row_mask = df.apply(
+                lambda r: r.astype(str).str.lower().str.contains(sel_low, na=False, regex=False).any(),
+                axis=1,
+            )
+            sub = df[row_mask]
+
         if not sub.empty:
             matched_sources.append(table_label)
             copy_sub = sub.copy()
@@ -470,83 +459,6 @@ def main():
             )
 
         st.divider()
-        st.subheader("Optional Combined Multi-Filter (Does Not Alter Independent Inspectors Above)")
-        st.caption(
-            "Combine multiple criteria below only when you want an intersection slice; "
-            "each independent selector above remains unaffected."
-        )
-
-        c1, c2, c3, c4 = st.columns(4)
-        with c1:
-            comb_label = st.selectbox("Combined Label:", ["Any"] + label_options, key="comb_label")
-        with c2:
-            comb_seq = st.selectbox("Combined Sequence:", ["Any"] + sequence_options, key="comb_seq")
-        with c3:
-            comb_img = st.selectbox("Combined Image Type:", ["Any"] + image_type_options, key="comb_img")
-        with c4:
-            comb_cls = st.selectbox("Combined Feature Class:", ["Any"] + feature_class_options, key="comb_cls")
-
-        comb_kw = st.text_input("Optional keyword inside combined slice:", key="comb_kw")
-
-        any_combined_active = any(
-            v != "Any" for v in (comb_label, comb_seq, comb_img, comb_cls)
-        ) or bool(comb_kw.strip())
-
-        if any_combined_active:
-            comb_frames: list[pd.DataFrame] = []
-            for table_label, df in feature_tables_named:
-                if df is None or df.empty:
-                    continue
-                mask = pd.Series(True, index=df.index)
-                if comb_label != "Any":
-                    m = filter_table_by_token(
-                        df, comb_label, ["label", "roi", "mask", "region", "compartment"]
-                    ).index
-                    mask = mask & df.index.isin(m)
-                if comb_seq != "Any":
-                    m = filter_table_by_token(
-                        df, comb_seq, ["seq", "sequence", "modality", "mri"]
-                    ).index
-                    mask = mask & df.index.isin(m)
-                if comb_img != "Any":
-                    m = filter_table_by_token(
-                        df, comb_img, ["image_type", "imagetype", "filter", "img_type"]
-                    ).index
-                    mask = mask & df.index.isin(m)
-                if comb_cls != "Any":
-                    m = filter_table_by_token(
-                        df, comb_cls, ["feature_class", "featureclass", "class", "family", "group"]
-                    ).index
-                    mask = mask & df.index.isin(m)
-                if comb_kw.strip():
-                    kw_low = comb_kw.strip().lower()
-                    kw_mask = df.apply(
-                        lambda r: r.astype(str).str.lower().str.contains(kw_low, na=False, regex=False).any(),
-                        axis=1,
-                    )
-                    mask = mask & kw_mask
-
-                sub = df[mask]
-                if not sub.empty:
-                    copy_sub = sub.copy()
-                    copy_sub.insert(0, "Source_Table", table_label)
-                    comb_frames.append(copy_sub)
-
-            if comb_frames:
-                comb_result = pd.concat(comb_frames, ignore_index=True)
-                st.write(f"**Combined Slice Matches:** {len(comb_result)} row(s)")
-                st.dataframe(comb_result, use_container_width=True)
-                st.download_button(
-                    label="Download Combined Slice (CSV)",
-                    data=comb_result.to_csv(index=False).encode("utf-8"),
-                    file_name="combined_feature_slice.csv",
-                    mime="text/csv",
-                    key="comb_slice_dl",
-                )
-            else:
-                st.info("No rows matched all active combined filter criteria.")
-
-        st.divider()
         st.subheader("Full Reference Feature Tables")
 
         if df_top_feat is not None:
@@ -592,26 +504,37 @@ def main():
         st.subheader("1. Clinical vs. Radiogenomic Performance")
         st.markdown(
             """
-            - **Clinical Leads (`0.6237` vs. `0.6029`):** Clinical and molecular predictors (`Age_at_scan_years`, `KPS`, `GTR_over90percent`, `IDH1`, `MGMT`) outperform standalone multi-sequence radiomics on out-of-fold survival discrimination.
-            - **High-Dimensional Variance:** Four MRI sequences (`T1`, `T2`, `T1GD`, `FLAIR`) introduce feature collinearity and multi-scanner variability at `n = 601`, requiring leakage-free validation.
-            - **Complementary Value:** Radiomics adds spatial tumor and peritumoral context alongside established clinical and molecular markers rather than replacing them.
+            - **Clinical Baseline Advantage (`0.6237` vs. `0.6029` C-index):** Under strict leakage-free out-of-fold evaluation, clinical covariates (`Age_at_scan_years`, `KPS`, `GTR_over90percent`) and molecular markers (`IDH1`, `MGMT`) provide higher standalone overall survival discrimination than high-dimensional radiomics alone.
+            - **Feature Dimensionality & Multi-Scanner Variance:** High-dimensional radiomic feature spaces across four MRI sequences (`T1`, `T2`, `T1GD`, `FLAIR`) carry collinearity and multi-scanner heterogeneity relative to `n = 601`, making leakage-free cross-validation essential to avoid optimistic bias.
+            - **Complementary Prognostic Role:** Radiomics complements—rather than replaces—clinical and molecular factors by capturing non-invasive spatial tumor heterogeneity and peritumoral tissue patterns.
             """
         )
 
         st.subheader("2. How These Results Predict Glioblastoma Radioresistance")
         st.markdown(
             """
-            - **Survival as Surrogate:** Shorter post-treatment overall survival (`os_time_days`) acts as a clinical surrogate for radioresistance and early recurrence.
-            - **Peritumoral Infiltration (`FLAIR` / `Label 2`):** `FLAIR` features in `Label 2` capture peritumoral edema and microscopic invasion where tumor cells and hypoxia can evade radiation.
-            - **Multi-Modal Risk Context:** Pairing `FLAIR` and `Label 2` imaging patterns with `IDH1`, `MGMT`, resection status, age, and `KPS` links imaging phenotypes to treatment response.
-            - **Research Scope:** Because overall survival is multifactorial and lacks direct radiosensitivity assays or dose maps, these findings serve as a surrogate stratification framework for external validation.
+            - **Overall Survival as a Clinical Surrogate:** Because glioblastoma patients receive post-resection chemoradiotherapy, shorter out-of-fold overall survival (`os_time_days`) serves as a clinical surrogate for **treatment resistance and early post-radiotherapy progression**.
+            - **Peritumoral Edema & Microscopic Infiltration (`FLAIR` / `Label 2`):** `FLAIR` features within tumor sub-compartment `Label 2` reflect peritumoral edema and infiltrative margins—zones where invasive tumor cells and hypoxic microenvironments can evade high-dose radiation and drive relapse.
+            - **Integration with Molecular & Clinical Risk:** Combining `FLAIR` and `Label 2` spatial markers with `IDH1` status, `MGMT` promoter methylation, resection extent (`GTR_over90percent`), age, and `KPS` links imaging phenotypes with tumor biology and treatment response.
+            - **Developmental Scope:** Because overall survival reflects multiple clinical and molecular drivers—without direct clonogenic radiosensitivity assays or voxel-level radiotherapy dose maps—these findings represent a **non-invasive surrogate stratification pathway** for precision radiotherapy research and external validation.
             """
         )
 
         st.subheader("3. Applying This Pipeline to Other MRI Cohorts")
         st.markdown(
             """
-            1. **Co-Registered Scans & Masks:** Prepare `T1`, `T2`, `T1GD`, and `FLAIR` images with consistent masks (`Label 2` and companion labels), resampling, and normalization.
-            2. **Locked PyRadiomics YAML:** Extract features with the reference YAML configuration to preserve identical filters, discretization, and definitions.
-            3. **Schema & Governance Alignment:** Standardize `os_time_days`, `os_event`, `Age_at_scan_years`, `KPS`, `GTR_over90percent`, `IDH1`, and `MGMT` under applicable data terms (such as TCIA CC BY 4.0).
-            4. **Leakage-Free Inference:**
+            1. **Co-Registered MRI Sequences & Masks:** Supply co-registered `T1`, `T2`, `T1GD`, and `FLAIR` MRI sequences and consistent tumor masks (`Label 2` and companion labels) using standardized resampling and intensity normalization.
+            2. **Locked PyRadiomics Parameter YAML:** Run feature extraction with the exact reference PyRadiomics YAML configuration so discretization, filters, and feature definitions match the training pipeline.
+            3. **Clinical, Molecular & Survival Schema Alignment:** Map external tables to `os_time_days`, `os_event`, `Age_at_scan_years`, `KPS`, `GTR_over90percent`, `IDH1`, and `MGMT` while observing dataset governance and licensing rules (such as TCIA CC BY 4.0).
+            4. **Leakage-Free Validation & External Inference:** Fit scalers, feature selectors, and harmonization strictly inside training folds, and apply frozen training-fold transformers and models directly to external MRI cohorts without refitting on test outcomes.
+            """
+        )
+
+        st.subheader("4. Conclusion")
+        st.info(
+            "In the UPENN-GBM cohort (n = 601), clinical and molecular predictors achieve stronger standalone overall survival discrimination (0.6237 C-index) than multi-sequence radiogenomics alone (0.6029 C-index), while FLAIR and peritumoral Label 2 features highlight key spatial correlates of tumor infiltration and radioresistance. This leakage-free, version-controlled dashboard establishes a transparent foundation for precision radiotherapy risk stratification and multi-institutional MRI replication."
+        )
+
+
+if __name__ == "__main__":
+    main()
