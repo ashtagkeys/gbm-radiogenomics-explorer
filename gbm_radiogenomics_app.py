@@ -10,6 +10,18 @@ st.set_page_config(
 BASE_DIR = Path(__file__).resolve().parent
 CLOUD_DATA_DIR = BASE_DIR / "cloud_data"
 
+EXPECTED_CLOUD_FILES = [
+    "06_true_full_oof_model_metrics.csv",
+    "06_true_full_oof_survival_risk_scores.csv",
+    "07_true_full_oof_top_features.csv",
+    "07_true_full_stage5_risk_and_profiles.csv",
+    "07_true_full_molecular_profiles.csv",
+    "07_true_full_oof_group_profiles.csv",
+    "08_true_full_combined_clinical_radiogenomic_oof.csv",
+    "08_true_full_combined_top_model_features.csv",
+    "08_true_full_full_5group_modality_comparison.csv",
+]
+
 
 @st.cache_data
 def load_csv(filename: str) -> pd.DataFrame | None:
@@ -204,11 +216,93 @@ def render_independent_option_explorer(
     )
 
 
+def render_numeric_bar_chart(df: pd.DataFrame | None, title: str, key_prefix: str) -> None:
+    """Render an interactive bar chart for numeric columns of a summary DataFrame."""
+    if df is None or df.empty:
+        return
+    num_cols = df.select_dtypes(include="number").columns.tolist()
+    if not num_cols:
+        return
+
+    non_num_cols = [c for c in df.columns if c not in num_cols]
+    label_col = non_num_cols[0] if non_num_cols else None
+
+    preferred_cols = [
+        c for c in num_cols if any(tok in c.lower() for tok in ["c_index", "c-index", "cind", "score", "mean", "median", "n_"])
+    ]
+    chart_cols = preferred_cols if preferred_cols else num_cols[:4]
+
+    chosen_metric = st.selectbox(
+        f"Metric to plot ({title}):",
+        chart_cols,
+        key=f"{key_prefix}_metric_select",
+    )
+
+    plot_df = df[[chosen_metric]].copy()
+    if label_col is not None:
+        labels = df[label_col].astype(str)
+        if labels.duplicated().any():
+            labels = [f"{val} (#{i + 1})" for i, val in enumerate(labels)]
+        plot_df.index = labels
+    plot_df.index.name = label_col if label_col else "Row"
+
+    st.bar_chart(plot_df, use_container_width=True)
+
+
+def render_provenance_and_file_status() -> None:
+    """Display 6-stage leakage-free pipeline summary, YAML lock notes, and cloud_data/ status."""
+    st.subheader("Pipeline & Cohort Provenance Summary")
+    st.markdown(
+        """
+        - **Cohort & Imaging Scope:** UPENN-GBM (`n = 601`) evaluated across four MRI sequences (`T1`, `T2`, `T1GD`,
+          and `FLAIR`) and tumor sub-compartment masks (including peritumoral/edema `Label 2`), paired with clinical,
+          molecular, and overall survival fields (`Age_at_scan_years`, `KPS`, `GTR_over90percent`, `IDH1`, `MGMT`,
+          `os_time_days`, `os_event`).
+        - **6-Stage Leakage-Free Architecture:** Progression from batch feature extraction, quality control/feature
+          auditing, harmonization/clinical preparation, and leakage-free out-of-fold (OOF) survival modeling to
+          cohort/molecular profiling and combined clinical-radiogenomic evaluation—keeping preprocessing and model
+          fitting strictly within training folds.
+        - **Locked PyRadiomics YAML:** Feature extraction relies on a fixed reference PyRadiomics YAML parameter
+          file so discretization settings, image types/filters, and feature definitions remain consistent across runs.
+        """
+    )
+
+    status_rows = []
+    for fname in EXPECTED_CLOUD_FILES:
+        fpath = CLOUD_DATA_DIR / fname
+        if fpath.exists():
+            try:
+                tmp_df = pd.read_csv(fpath)
+                status_rows.append({
+                    "File": fname,
+                    "Status": "Loaded",
+                    "Rows": int(len(tmp_df)),
+                    "Columns": int(len(tmp_df.columns)),
+                })
+            except Exception as exc:
+                status_rows.append({
+                    "File": fname,
+                    "Status": f"Read Error ({exc})",
+                    "Rows": None,
+                    "Columns": None,
+                })
+        else:
+            status_rows.append({
+                "File": fname,
+                "Status": "Missing in cloud_data/",
+                "Rows": None,
+                "Columns": None,
+            })
+
+    st.markdown("**`cloud_data/` Artifact Status**")
+    st.dataframe(pd.DataFrame(status_rows), use_container_width=True)
+
+
 def main():
     st.title("AI-Driven MRI Radiomics & Radiogenomics in Glioblastoma (n = 601)")
     st.caption(
-        "UPENN-GBM 6-Stage Leakage-Free Out-of-Fold (OOF) Pipeline — "
-        "Benchmarks, Subject Lookup, Sequence & Feature Explorer, Replication & Thesis Discussion"
+        "By Ifeanyi James Emmanuel | MSc Radiography & Radiological Sciences (Radiotherapy & Oncology) — "
+        "UPENN-GBM Leakage-Free Out-of-Fold (OOF) Pipeline"
     )
 
     df_oof_metrics = load_csv("06_true_full_oof_model_metrics.csv")
@@ -230,17 +324,7 @@ def main():
     }
     if CLOUD_DATA_DIR.exists():
         for csv_path in sorted(CLOUD_DATA_DIR.glob("*.csv")):
-            if csv_path.name not in {
-                "06_true_full_oof_model_metrics.csv",
-                "06_true_full_oof_survival_risk_scores.csv",
-                "07_true_full_oof_top_features.csv",
-                "07_true_full_stage5_risk_and_profiles.csv",
-                "07_true_full_molecular_profiles.csv",
-                "07_true_full_oof_group_profiles.csv",
-                "08_true_full_combined_clinical_radiogenomic_oof.csv",
-                "08_true_full_combined_top_model_features.csv",
-                "08_true_full_full_5group_modality_comparison.csv",
-            }:
+            if csv_path.name not in set(EXPECTED_CLOUD_FILES):
                 optional_subject_tables[csv_path.name] = load_csv(csv_path.name)
 
     tab1, tab2, tab3, tab4, tab5 = st.tabs([
@@ -263,19 +347,35 @@ def main():
 
         if df_5group is not None:
             st.subheader("5-Group Modality Benchmark")
-            st.dataframe(df_5group, use_container_width=True)
+            c_tbl, c_cht = st.columns([1.25, 1])
+            with c_tbl:
+                st.dataframe(df_5group, use_container_width=True)
+            with c_cht:
+                render_numeric_bar_chart(df_5group, "5-Group Modality Benchmark", "t1_5group")
 
         if df_oof_metrics is not None:
             st.subheader("Out-of-Fold (OOF) Model Metrics")
-            st.dataframe(df_oof_metrics, use_container_width=True)
+            c_tbl, c_cht = st.columns([1.25, 1])
+            with c_tbl:
+                st.dataframe(df_oof_metrics, use_container_width=True)
+            with c_cht:
+                render_numeric_bar_chart(df_oof_metrics, "OOF Model Metrics", "t1_oof_metrics")
 
         if df_stage5 is not None:
             st.subheader("Stage 5 Risk Tertiles & Cohort Profiles")
-            st.dataframe(df_stage5, use_container_width=True)
+            c_tbl, c_cht = st.columns([1.25, 1])
+            with c_tbl:
+                st.dataframe(df_stage5, use_container_width=True)
+            with c_cht:
+                render_numeric_bar_chart(df_stage5, "Stage 5 Risk Tertiles", "t1_stage5")
 
         if df_grp_prof is not None:
             st.subheader("OOF Group Profiles")
-            st.dataframe(df_grp_prof, use_container_width=True)
+            c_tbl, c_cht = st.columns([1.25, 1])
+            with c_tbl:
+                st.dataframe(df_grp_prof, use_container_width=True)
+            with c_cht:
+                render_numeric_bar_chart(df_grp_prof, "OOF Group Profiles", "t1_grp_prof")
 
         if (
             df_5group is None
@@ -284,6 +384,9 @@ def main():
             and df_grp_prof is None
         ):
             st.info("Benchmark and tertile CSVs not found in `cloud_data/`.")
+
+        st.divider()
+        render_provenance_and_file_status()
 
     with tab2:
         st.header("2. Subject Lookup")
@@ -569,6 +672,9 @@ def main():
             """
         )
 
+        st.divider()
+        render_provenance_and_file_status()
+
     with tab5:
         st.header("5. Thesis Discussion & Replication")
         st.markdown(
@@ -690,6 +796,16 @@ def main():
             precision radiotherapy risk stratification and external MRI replication.
             """
         )
+
+        st.subheader("Copyable Citation & Reference Block")
+        citation_text = (
+            "Emmanuel, I. J. (2026). AI-Driven MRI Radiomics and Radiogenomics in Predicting "
+            "Glioblastoma Radioresistance: A Developmental Pathway to Precision Radiotherapy "
+            "[MSc Thesis Workflow & Explorer, UPENN-GBM Cohort, n = 601; MRI sequences: T1, T2, T1GD, FLAIR]."
+        )
+        st.code(citation_text, language="text")
+
+        st.caption("Research & App Implementation: Ifeanyi James Emmanuel | UPENN-GBM Cohort (n = 601)")
 
 
 if __name__ == "__main__":
