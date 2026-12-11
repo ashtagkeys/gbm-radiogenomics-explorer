@@ -23,81 +23,157 @@ def main():
     st.title("AI-Driven MRI Radiomics & Radiogenomics in Glioblastoma (n = 601)")
     st.caption(
         "UPENN-GBM 6-Stage Leakage-Free Out-of-Fold (OOF) Pipeline — "
-        "Clinical vs. Radiogenomic Survival & Biomarker Explorer"
+        "Benchmarks, Subject Lookup, Sequence & Feature Explorer, Replication & Thesis Discussion"
     )
 
     df_oof_metrics = load_csv("06_true_full_oof_model_metrics.csv")
     df_oof_risk = load_csv("06_true_full_oof_survival_risk_scores.csv")
     df_top_feat = load_csv("07_true_full_oof_top_features.csv")
     df_stage5 = load_csv("07_true_full_stage5_risk_and_profiles.csv")
+    df_mol_prof = load_csv("07_true_full_molecular_profiles.csv")
+    df_grp_prof = load_csv("07_true_full_oof_group_profiles.csv")
     df_comb_oof = load_csv("08_true_full_combined_clinical_radiogenomic_oof.csv")
     df_comb_top = load_csv("08_true_full_combined_top_model_features.csv")
     df_5group = load_csv("08_true_full_full_5group_modality_comparison.csv")
 
     tab1, tab2, tab3, tab4, tab5 = st.tabs([
-        "1. Cohort & Overview",
-        "2. Modality & OOF Performance",
-        "3. Radiogenomic Biomarkers",
-        "4. Combined Clinical + Radiogenomics",
+        "1. Benchmark & Tertiles",
+        "2. Subject Lookup",
+        "3. Sequence & Features",
+        "4. Run on Other MRI Images",
         "5. Thesis Discussion & Replication",
     ])
 
     with tab1:
-        st.header("1. Cohort & Overview")
-        c1, c2, c3, c4 = st.columns(4)
-        with c1:
-            st.metric("Cohort Size", "n = 601", "UPENN-GBM")
-        with c2:
-            st.metric("MRI Sequences", "4 (T1, T2, T1GD, FLAIR)", "Full Pipeline Scope")
-        with c3:
-            st.metric("Clinical Baseline C-index", "0.6237", "Leakage-Free OOF")
-        with c4:
-            st.metric("Radiogenomics C-index", "0.6029", "Leakage-Free OOF")
+        st.header("1. Benchmark & Tertiles")
+        m1, m2, m3 = st.columns(3)
+        with m1:
+            st.metric("Clinical Baseline (OOF C-index)", "0.6237", "Age, KPS, GTR, IDH1, MGMT")
+        with m2:
+            st.metric("Radiogenomics (OOF C-index)", "0.6029", "4 Sequences (T1, T2, T1GD, FLAIR)")
+        with m3:
+            st.metric("Cohort Size", "n = 601", "UPENN-GBM Leakage-Free OOF")
 
-        st.markdown(
-            """
-            - **Main Thesis Scope:** Multi-sequence MRI (`T1`, `T2`, `T1GD`, `FLAIR`) with tumor sub-compartment masks (including `Label 2`) paired with clinical variables (`Age_at_scan_years`, `KPS`, `GTR_over90percent`), molecular markers (`IDH1`, `MGMT`), and survival endpoints (`os_time_days`, `os_event`).
-            - **Focused Sub-Study Scope:** Streamlined `T1GD` + `FLAIR` sub-study emphasizing contrast-enhancing tumor and peritumoral edema/infiltration.
-            - **Cloud Data Footprint:** Lean precomputed summary CSVs in `cloud_data/` keep web and mobile loading fast without uploading raw NIfTI scans or bulky intermediate files.
-            """
-        )
-
-        if df_stage5 is not None:
-            st.subheader("Stage 5 Risk & Cohort Profiles")
-            st.dataframe(df_stage5, use_container_width=True)
-
-    with tab2:
-        st.header("2. Modality & OOF Performance")
         if df_5group is not None:
-            st.subheader("5-Group Modality Comparison")
+            st.subheader("5-Group Modality Benchmark")
             st.dataframe(df_5group, use_container_width=True)
+
         if df_oof_metrics is not None:
             st.subheader("Out-of-Fold (OOF) Model Metrics")
             st.dataframe(df_oof_metrics, use_container_width=True)
-        if df_oof_risk is not None:
-            st.subheader("Out-of-Fold (OOF) Survival Risk Scores")
-            st.dataframe(df_oof_risk.head(50), use_container_width=True)
-        if df_5group is None and df_oof_metrics is None and df_oof_risk is None:
-            st.info("OOF performance CSVs not found in `cloud_data/`.")
+
+        if df_stage5 is not None:
+            st.subheader("Stage 5 Risk Tertiles & Cohort Profiles")
+            st.dataframe(df_stage5, use_container_width=True)
+
+        if df_grp_prof is not None:
+            st.subheader("OOF Group Profiles")
+            st.dataframe(df_grp_prof, use_container_width=True)
+
+        if (
+            df_5group is None
+            and df_oof_metrics is None
+            and df_stage5 is None
+            and df_grp_prof is None
+        ):
+            st.info("Benchmark and tertile CSVs not found in `cloud_data/`.")
+
+    with tab2:
+        st.header("2. Subject Lookup")
+
+        lookup_source = None
+        if df_comb_oof is not None and df_oof_risk is not None:
+            source_choice = st.radio(
+                "Select subject table:",
+                ["Combined Clinical + Radiogenomic OOF", "OOF Survival Risk Scores"],
+                horizontal=True,
+            )
+            lookup_source = df_comb_oof if source_choice.startswith("Combined") else df_oof_risk
+        elif df_comb_oof is not None:
+            lookup_source = df_comb_oof
+        elif df_oof_risk is not None:
+            lookup_source = df_oof_risk
+
+        if lookup_source is not None:
+            id_cols = [
+                col for col in lookup_source.columns
+                if any(k in col.lower() for k in ["id", "subject", "patient", "case", "upenn"])
+            ]
+            if id_cols:
+                selected_col = id_cols[0]
+                options = lookup_source[selected_col].astype(str).unique().tolist()
+                query = st.text_input(f"Filter by {selected_col} (or pick below):")
+                filtered_options = (
+                    [o for o in options if query.strip().lower() in o.lower()]
+                    if query.strip()
+                    else options
+                )
+                if filtered_options:
+                    chosen_id = st.selectbox(f"Select {selected_col}:", filtered_options)
+                    matched_rows = lookup_source[lookup_source[selected_col].astype(str) == chosen_id]
+                    st.subheader(f"Subject Record: {chosen_id}")
+                    st.dataframe(matched_rows, use_container_width=True)
+                else:
+                    st.warning("No matching subject ID found for that filter.")
+            else:
+                st.dataframe(lookup_source.head(50), use_container_width=True)
+        else:
+            st.info("Subject-level OOF CSVs (`08_true_full_combined_clinical_radiogenomic_oof.csv` or `06_true_full_oof_survival_risk_scores.csv`) not found in `cloud_data/`.")
+
+        if df_mol_prof is not None:
+            st.subheader("Molecular Profiles Reference (`IDH1`, `MGMT`)")
+            st.dataframe(df_mol_prof.head(50), use_container_width=True)
 
     with tab3:
-        st.header("3. Radiogenomic Biomarkers")
+        st.header("3. Sequence & Features")
+        st.markdown(
+            """
+            - **Full Thesis Sequences:** `T1`, `T2`, `T1GD`, and `FLAIR` paired with tumor sub-compartment masks (including peritumoral/edema `Label 2`).
+            - **Focused Sub-Study Sequences:** Streamlined `T1GD` + `FLAIR` subset targeting enhancing core and peritumoral edema/infiltration.
+            """
+        )
+
+        seq_filter = st.selectbox(
+            "Filter feature tables by MRI sequence keyword (optional):",
+            ["All", "FLAIR", "T1GD", "T1", "T2", "Label 2"],
+        )
+
         if df_top_feat is not None:
-            st.subheader("Top Out-of-Fold Radiogenomic Features")
-            st.dataframe(df_top_feat, use_container_width=True)
+            st.subheader("Top Radiogenomic Features")
+            feat_view = df_top_feat
+            if seq_filter != "All":
+                mask = feat_view.apply(
+                    lambda r: r.astype(str).str.contains(seq_filter, case=False, na=False).any(),
+                    axis=1,
+                )
+                feat_view = feat_view[mask]
+            st.dataframe(feat_view, use_container_width=True)
         else:
             st.info("`07_true_full_oof_top_features.csv` not found in `cloud_data/`.")
 
-    with tab4:
-        st.header("4. Combined Clinical + Radiogenomics")
         if df_comb_top is not None:
-            st.subheader("Top Combined Model Features")
-            st.dataframe(df_comb_top, use_container_width=True)
-        if df_comb_oof is not None:
-            st.subheader("Combined Clinical + Radiogenomic OOF Predictions")
-            st.dataframe(df_comb_oof, use_container_width=True)
-        if df_comb_top is None and df_comb_oof is None:
-            st.info("Combined model CSVs not found in `cloud_data/`.")
+            st.subheader("Top Combined Clinical + Radiogenomic Features")
+            comb_view = df_comb_top
+            if seq_filter != "All":
+                mask = comb_view.apply(
+                    lambda r: r.astype(str).str.contains(seq_filter, case=False, na=False).any(),
+                    axis=1,
+                )
+                comb_view = comb_view[mask]
+            st.dataframe(comb_view, use_container_width=True)
+
+    with tab4:
+        st.header("4. Run on Other MRI Images")
+        st.markdown(
+            """
+            Use the steps below to run this radiomics and survival workflow on independent MRI cohorts:
+
+            1. **Prepare Co-Registered MRI Scans & Masks:** Assemble co-registered MRI sequences (`T1`, `T2`, `T1GD`, `FLAIR`, or a `T1GD` + `FLAIR` sub-study set) with consistent tumor segmentation masks (`Label 2` and companion labels), spatial resampling, and intensity normalization.
+            2. **Apply Locked PyRadiomics YAML:** Extract radiomic features using the exact reference PyRadiomics YAML parameter file so discretization bin width, filters, and feature definitions stay identical to UPENN-GBM.
+            3. **Align Clinical, Molecular & Survival Fields:** Standardize external cohort columns to match `Age_at_scan_years`, `KPS`, `GTR_over90percent`, `IDH1`, `MGMT`, `os_time_days`, and `os_event`, while following dataset governance and licensing terms (such as TCIA CC BY 4.0).
+            4. **Run Leakage-Free External Scoring:** Keep preprocessing, feature selection, and harmonization strictly inside training folds—never refitting scalers or selectors on external evaluation targets—and export summary tables to `cloud_data/`.
+            """
+        )
 
     with tab5:
         st.header("5. Thesis Discussion & Replication")
