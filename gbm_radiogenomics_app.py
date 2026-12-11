@@ -70,6 +70,132 @@ def build_combined_subject_record(
     return pd.DataFrame([merged_row]), matched_files
 
 
+def collect_option_candidates(
+    tables: list[pd.DataFrame | None],
+    column_hints: list[str],
+    fallback_options: list[str],
+) -> list[str]:
+    """Gather unique values from matching columns or text cells, keeping clean defaults."""
+    found: list[str] = []
+    seen: set[str] = set()
+
+    for opt in fallback_options:
+        if opt not in seen:
+            seen.add(opt)
+            found.append(opt)
+
+    for df in tables:
+        if df is None or df.empty:
+            continue
+        matching_cols = [
+            c for c in df.columns if any(h in c.lower() for h in column_hints)
+        ]
+        for col in matching_cols:
+            for val in df[col].dropna().astype(str).tolist():
+                clean = val.strip()
+                if clean and clean not in seen:
+                    seen.add(clean)
+                    found.append(clean)
+
+        # Also scan feature/name/description columns for embedded tokens (e.g., original_glcm, Label 2, FLAIR)
+        text_cols = [
+            c
+            for c in df.columns
+            if any(k in c.lower() for k in ["feature", "name", "term", "desc", "label", "seq", "class", "type"])
+        ]
+        for col in text_cols:
+            for cell in df[col].dropna().astype(str).tolist():
+                for token in fallback_options:
+                    if token.lower() in cell.lower() and token not in seen:
+                        seen.add(token)
+                        found.append(token)
+
+    return found
+
+
+def render_independent_option_explorer(
+    dimension_title: str,
+    widget_key_prefix: str,
+    options: list[str],
+    tables: list[tuple[str, pd.DataFrame | None]],
+    exact_column_hints: list[str],
+) -> None:
+    """Render a standalone selector and full details for one chosen option without affecting others."""
+    st.markdown(f"#### {dimension_title}")
+    choice_options = ["— Select an option —"] + options
+    selected = st.selectbox(
+        f"Choose {dimension_title}:",
+        choice_options,
+        key=f"{widget_key_prefix}_select",
+    )
+
+    if selected == "— Select an option —":
+        st.caption(f"Select a {dimension_title.lower()} option above to inspect all matching details.")
+        return
+
+    matched_frames: list[pd.DataFrame] = []
+    matched_sources: list[str] = []
+    sel_low = selected.strip().lower()
+
+    for table_label, df in tables:
+        if df is None or df.empty:
+            continue
+
+        hint_cols = [
+            c for c in df.columns if any(h in c.lower() for h in exact_column_hints)
+        ]
+
+        if hint_cols:
+            col_mask = pd.Series(False, index=df.index)
+            for c in hint_cols:
+                col_mask = col_mask | df[c].astype(str).str.strip().str.lower().eq(sel_low) | df[
+                    c
+                ].astype(str).str.lower().str.contains(sel_low, na=False, regex=False)
+            sub = df[col_mask]
+        else:
+            row_mask = df.apply(
+                lambda r: r.astype(str).str.lower().str.contains(sel_low, na=False, regex=False).any(),
+                axis=1,
+            )
+            sub = df[row_mask]
+
+        if not sub.empty:
+            matched_sources.append(table_label)
+            copy_sub = sub.copy()
+            copy_sub.insert(0, "Source_Table", table_label)
+            matched_frames.append(copy_sub)
+
+    if not matched_frames:
+        st.info(
+            f"No rows in the loaded feature tables explicitly matched **{selected}**. "
+            "You can still inspect the full reference tables below."
+        )
+        return
+
+    combined_matches = pd.concat(matched_frames, ignore_index=True)
+    st.success(
+        f"**{selected}** matched **{len(combined_matches)}** row(s) across: "
+        + ", ".join(matched_sources)
+    )
+    st.dataframe(combined_matches, use_container_width=True)
+
+    with st.expander(f"Detailed Field-by-Field Breakdown for '{selected}'"):
+        for idx, row in combined_matches.iterrows():
+            st.markdown(f"**Match #{idx + 1} ({row.get('Source_Table', '')})**")
+            detail_df = pd.DataFrame(
+                {"Field": row.index.tolist(), "Value": [str(v) for v in row.values.tolist()]}
+            )
+            st.dataframe(detail_df, use_container_width=True)
+
+    st.download_button(
+        label=f"Download '{selected}' Details (CSV)",
+        data=combined_matches.to_csv(index=False).encode("utf-8"),
+        file_name=f"detail_{widget_key_prefix}_{selected.replace(' ', '_')}.csv",
+        mime="text/csv",
+        key=f"{widget_key_prefix}_dl",
+    )
+
+
 def main():
     st.title("AI-Driven MRI Radiomics & Radiogenomics in Glioblastoma (n = 601)")
     st.caption(
@@ -87,7 +213,6 @@ def main():
     df_comb_top = load_csv("08_true_full_combined_top_model_features.csv")
     df_5group = load_csv("08_true_full_full_5group_modality_comparison.csv")
 
-    # Optional broader/raw feature tables if present in cloud_data/
     optional_subject_tables: dict[str, pd.DataFrame | None] = {
         "Combined Clinical + Radiogenomic OOF": df_comb_oof,
         "OOF Survival Risk Scores": df_oof_risk,
@@ -159,7 +284,6 @@ def main():
             "and all available features across loaded tables."
         )
 
-        # Collect all unique subject IDs across subject-level tables
         all_ids: list[str] = []
         seen_ids: set[str] = set()
         for df in optional_subject_tables.values():
@@ -189,7 +313,6 @@ def main():
                     + (", ".join(matched_sources) if matched_sources else "None")
                 )
 
-                # Highlight outcome, survival, risk score, and key molecular/clinical fields
                 highlight_keywords = [
                     "risk",
                     "score",
@@ -224,7 +347,6 @@ def main():
                         with cols_ui[idx % len(cols_ui)]:
                             st.metric(label=col_name, value=display_val)
 
-                # Filter features / fields for the selected subject
                 field_filter = st.text_input(
                     "Filter subject features/columns by keyword (e.g., risk, os_, FLAIR, T1GD, age, IDH1):"
                 )
@@ -272,34 +394,82 @@ def main():
             """
         )
 
-        seq_filter = st.selectbox(
-            "Filter feature tables by MRI sequence or mask keyword (optional):",
-            ["All", "FLAIR", "T1GD", "T1", "T2", "Label 2"],
+        feature_tables_list = [df_top_feat, df_comb_top]
+        feature_tables_named = [
+            ("Top Radiogenomic Features", df_top_feat),
+            ("Top Combined Clinical + Radiogenomic Features", df_comb_top),
+        ]
+
+        label_options = collect_option_candidates(
+            feature_tables_list,
+            column_hints=["label", "roi", "mask", "region", "compartment"],
+            fallback_options=["Label 2", "Label 1", "Label 4"],
+        )
+        sequence_options = collect_option_candidates(
+            feature_tables_list,
+            column_hints=["seq", "sequence", "modality", "mri"],
+            fallback_options=["T1", "T2", "T1GD", "FLAIR"],
+        )
+        image_type_options = collect_option_candidates(
+            feature_tables_list,
+            column_hints=["image_type", "imagetype", "filter", "img_type"],
+            fallback_options=["original", "wavelet", "log"],
+        )
+        feature_class_options = collect_option_candidates(
+            feature_tables_list,
+            column_hints=["feature_class", "featureclass", "class", "family", "group"],
+            fallback_options=["firstorder", "glcm", "glrlm", "glszm", "gldm", "ngtdm", "shape"],
         )
 
+        st.subheader("Independent Option Inspectors (Each Selection Shows Full Details Alone)")
+        col_left, col_right = st.columns(2)
+
+        with col_left:
+            render_independent_option_explorer(
+                dimension_title="Label",
+                widget_key_prefix="opt_label",
+                options=label_options,
+                tables=feature_tables_named,
+                exact_column_hints=["label", "roi", "mask", "region", "compartment"],
+            )
+            st.divider()
+            render_independent_option_explorer(
+                dimension_title="Image Type",
+                widget_key_prefix="opt_imgtype",
+                options=image_type_options,
+                tables=feature_tables_named,
+                exact_column_hints=["image_type", "imagetype", "filter", "img_type"],
+            )
+
+        with col_right:
+            render_independent_option_explorer(
+                dimension_title="Sequence",
+                widget_key_prefix="opt_seq",
+                options=sequence_options,
+                tables=feature_tables_named,
+                exact_column_hints=["seq", "sequence", "modality", "mri"],
+            )
+            st.divider()
+            render_independent_option_explorer(
+                dimension_title="Feature Class",
+                widget_key_prefix="opt_fclass",
+                options=feature_class_options,
+                tables=feature_tables_named,
+                exact_column_hints=["feature_class", "featureclass", "class", "family", "group"],
+            )
+
+        st.divider()
+        st.subheader("Full Reference Feature Tables")
+
         if df_top_feat is not None:
-            st.subheader("Top Radiogenomic Features")
-            feat_view = df_top_feat
-            if seq_filter != "All":
-                mask = feat_view.apply(
-                    lambda r: r.astype(str).str.contains(seq_filter, case=False, na=False).any(),
-                    axis=1,
-                )
-                feat_view = feat_view[mask]
-            st.dataframe(feat_view, use_container_width=True)
+            st.markdown("##### Top Radiogenomic Features")
+            st.dataframe(df_top_feat, use_container_width=True)
         else:
             st.info("`07_true_full_oof_top_features.csv` not found in `cloud_data/`.")
 
         if df_comb_top is not None:
-            st.subheader("Top Combined Clinical + Radiogenomic Features")
-            comb_view = df_comb_top
-            if seq_filter != "All":
-                mask = comb_view.apply(
-                    lambda r: r.astype(str).str.contains(seq_filter, case=False, na=False).any(),
-                    axis=1,
-                )
-                comb_view = comb_view[mask]
-            st.dataframe(comb_view, use_container_width=True)
+            st.markdown("##### Top Combined Clinical + Radiogenomic Features")
+            st.dataframe(df_comb_top, use_container_width=True)
 
     with tab4:
         st.header("4. Run on Other MRI Images")
