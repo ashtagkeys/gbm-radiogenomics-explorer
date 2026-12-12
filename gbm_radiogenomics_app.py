@@ -87,6 +87,92 @@ def score_uploaded_dataframe(df_input: pd.DataFrame, bundle: dict) -> pd.DataFra
     return results
 
 
+def explain_risk_score(score: float, tertile: str | None, cutoffs: tuple[float, float] | None) -> str:
+    """Return a plain-language explanation of a single predicted risk score."""
+    cutoff_note = ""
+    if cutoffs and len(cutoffs) == 2:
+        q33, q66 = float(cutoffs[0]), float(cutoffs[1])
+        cutoff_note = f" (UPENN-GBM training tertile cutoffs: Low <= {q33:.3f}, Intermediate <= {q66:.3f}, High > {q66:.3f})"
+
+    if tertile == "Low":
+        tier_msg = (
+            f"**Lower relative risk tier** (`{score:.4f}`){cutoff_note}: profile aligns closer to longer "
+            "survival patterns in the training cohort."
+        )
+    elif tertile == "Intermediate":
+        tier_msg = (
+            f"**Intermediate relative risk tier** (`{score:.4f}`){cutoff_note}: profile sits in the middle "
+            "range of model-estimated risk."
+        )
+    elif tertile == "High":
+        tier_msg = (
+            f"**Higher relative risk tier** (`{score:.4f}`){cutoff_note}: profile aligns closer to shorter "
+            "post-treatment survival patterns—a clinical surrogate of potential treatment resistance, not a direct lab test."
+        )
+    else:
+        tier_msg = (
+            f"**Continuous risk score** (`{score:.4f}`): higher values indicate greater relative model risk "
+            "in the training survival proxy."
+        )
+    return tier_msg
+
+
+def render_immediate_interpretation(scored_df: pd.DataFrame, bundle: dict) -> None:
+    """Display immediate plain-language summary cards and row-level explanation."""
+    st.markdown("#### Immediate Plain-Language Interpretation")
+    scores = pd.to_numeric(scored_df["Predicted_Risk_Score"], errors="coerce")
+    cutoffs = bundle.get("risk_tertile_cutoffs")
+
+    c1, c2, c3 = st.columns(3)
+    with c1:
+        st.metric("Mean Risk Score", f"{scores.mean():.4f}")
+    with c2:
+        st.metric("Score Range (Min to Max)", f"{scores.min():.4f} to {scores.max():.4f}")
+    with c3:
+        if "Risk_Tertile_Estimate" in scored_df.columns:
+            counts = scored_df["Risk_Tertile_Estimate"].value_counts().to_dict()
+            summary_str = ", ".join(f"{k}: {v}" for k, v in counts.items())
+            st.metric("Tertile Breakdown", summary_str)
+        else:
+            st.metric("Tertile Breakdown", "N/A")
+
+    if "Risk_Tertile_Estimate" in scored_df.columns:
+        st.markdown(
+            """
+            - **How to read the score:** The model outputs a continuous relative risk score (`Predicted_Risk_Score`)
+              and groups it into **Low**, **Intermediate**, or **High** using cutoffs from the UPENN-GBM training
+              cohort. Higher scores reflect patterns linked to shorter survival in training—used here as a
+              **retrospective surrogate** for treatment/radiation resistance, not a direct biological assay of
+              radiosensitivity.
+            """
+        )
+
+    row_labels = [
+        f"Row {i + 1}"
+        + (f" — {scored_df.iloc[i]['Subject_ID']}" if "Subject_ID" in scored_df.columns else "")
+        + (f" ({scored_df.iloc[i]['Risk_Tertile_Estimate']})" if "Risk_Tertile_Estimate" in scored_df.columns else "")
+        for i in range(len(scored_df))
+    ]
+    selected_idx = st.selectbox(
+        "Inspect plain-language readout for a specific uploaded row:",
+        options=list(range(len(scored_df))),
+        format_func=lambda idx: row_labels[idx],
+        key="tab4_interpret_row_select",
+    )
+
+    row = scored_df.iloc[selected_idx]
+    score_val = float(row["Predicted_Risk_Score"])
+    tertile_val = str(row["Risk_Tertile_Estimate"]) if "Risk_Tertile_Estimate" in scored_df.columns else None
+    missing_cnt = int(row["Missing_Input_Columns_Count"]) if "Missing_Input_Columns_Count" in scored_df.columns else 0
+
+    st.info(explain_risk_score(score_val, tertile_val, cutoffs))
+    if missing_cnt > 0:
+        st.caption(
+            f"Note: {missing_cnt} expected model column(s) were absent in the uploaded CSV and were filled with "
+            "training median values (`NaN` -> median imputer) before scoring."
+        )
+
+
 def render_upload_and_predict_panel() -> None:
     st.subheader("Interactive Upload & Risk Scoring (Research Prototype)")
     st.warning(
@@ -120,6 +206,8 @@ def render_upload_and_predict_panel() -> None:
             df_up = pd.read_csv(uploaded_file)
             scored_df = score_uploaded_dataframe(df_up, bundle)
             st.success(f"Scored {len(scored_df)} row(s).")
+            render_immediate_interpretation(scored_df, bundle)
+            st.markdown("#### Scored Table")
             st.dataframe(scored_df, use_container_width=True)
             st.download_button(
                 label="Download Predicted Risk Scores (CSV)",
