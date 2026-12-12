@@ -87,12 +87,58 @@ def score_uploaded_dataframe(df_input: pd.DataFrame, bundle: dict) -> pd.DataFra
     return results
 
 
+def build_manual_patient_dataframe(
+    subject_id: str,
+    age_years: float | None,
+    kps: float | None,
+    gender_val: str,
+    gtr_val: str,
+    idh1_val: str,
+    mgmt_val: str,
+    required_cols: list[str],
+) -> pd.DataFrame:
+    """Build a single-row DataFrame aligned to the training dummy-encoded & numeric schema."""
+    row: dict[str, float | str] = {}
+    if subject_id.strip():
+        row["Subject_ID"] = subject_id.strip()
+
+    for col in required_cols:
+        row[col] = np.nan
+
+    if age_years is not None and "Age_at_scan_years" in row:
+        row["Age_at_scan_years"] = float(age_years)
+    if kps is not None and "KPS" in row:
+        row["KPS"] = float(kps)
+
+    categorical_selections = {
+        "Gender": gender_val,
+        "GTR_over90percent": gtr_val,
+        "IDH1": idh1_val,
+        "MGMT": mgmt_val,
+    }
+    for prefix, chosen in categorical_selections.items():
+        matching_dummies = [c for c in required_cols if c.startswith(f"{prefix}_")]
+        if matching_dummies:
+            for d_col in matching_dummies:
+                row[d_col] = 0.0
+            exact_target = f"{prefix}_{chosen}"
+            if exact_target in matching_dummies:
+                row[exact_target] = 1.0
+            elif f"{prefix}_Missing" in matching_dummies:
+                row[f"{prefix}_Missing"] = 1.0
+
+    return pd.DataFrame([row])
+
+
 def explain_risk_score(score: float, tertile: str | None, cutoffs: tuple[float, float] | None) -> str:
     """Return a plain-language explanation of a single predicted risk score."""
     cutoff_note = ""
     if cutoffs and len(cutoffs) == 2:
         q33, q66 = float(cutoffs[0]), float(cutoffs[1])
-        cutoff_note = f" (UPENN-GBM training tertile cutoffs: Low <= {q33:.3f}, Intermediate <= {q66:.3f}, High > {q66:.3f})"
+        cutoff_note = (
+            f" (UPENN-GBM training tertile cutoffs: Low <= {q33:.3f}, "
+            f"Intermediate <= {q66:.3f}, High > {q66:.3f})"
+        )
 
     if tertile == "Low":
         tier_msg = (
@@ -117,7 +163,11 @@ def explain_risk_score(score: float, tertile: str | None, cutoffs: tuple[float, 
     return tier_msg
 
 
-def render_immediate_interpretation(scored_df: pd.DataFrame, bundle: dict) -> None:
+def render_immediate_interpretation(
+    scored_df: pd.DataFrame,
+    bundle: dict,
+    key_prefix: str = "tab4_csv",
+) -> None:
     """Display immediate plain-language summary cards and row-level explanation."""
     st.markdown("#### Immediate Plain-Language Interpretation")
     scores = pd.to_numeric(scored_df["Predicted_Risk_Score"], errors="coerce")
@@ -154,10 +204,10 @@ def render_immediate_interpretation(scored_df: pd.DataFrame, bundle: dict) -> No
         for i in range(len(scored_df))
     ]
     selected_idx = st.selectbox(
-        "Inspect plain-language readout for a specific uploaded row:",
+        "Inspect plain-language readout for a specific row:",
         options=list(range(len(scored_df))),
         format_func=lambda idx: row_labels[idx],
-        key="tab4_interpret_row_select",
+        key=f"{key_prefix}_interpret_row_select",
     )
 
     row = scored_df.iloc[selected_idx]
@@ -168,9 +218,70 @@ def render_immediate_interpretation(scored_df: pd.DataFrame, bundle: dict) -> No
     st.info(explain_risk_score(score_val, tertile_val, cutoffs))
     if missing_cnt > 0:
         st.caption(
-            f"Note: {missing_cnt} expected model column(s) were absent in the uploaded CSV and were filled with "
+            f"Note: {missing_cnt} expected model column(s) were not supplied directly and were filled with "
             "training median values (`NaN` -> median imputer) before scoring."
         )
+
+
+def render_manual_single_patient_form(bundle: dict) -> None:
+    """Render a quick single-patient clinical/molecular form for one-case spot-checks."""
+    st.markdown("#### Quick Single-Patient Manual Input (Clinical & Molecular Spot-Check)")
+    st.caption(
+        "Enter clinical and molecular fields for one case to run a quick check without preparing a CSV. "
+        "Any unentered radiomic or extra columns default to training median values after imputation."
+    )
+
+    with st.form(key="tab4_manual_patient_form"):
+        r1c1, r1c2, r1c3 = st.columns(3)
+        with r1c1:
+            subj_id = st.text_input("Case / Subject ID (optional):", value="Manual_Case_01")
+        with r1c2:
+            age_val = st.number_input(
+                "Age at scan (years):",
+                min_value=0.0,
+                max_value=120.0,
+                value=60.0,
+                step=1.0,
+            )
+        with r1c3:
+            kps_val = st.number_input(
+                "KPS (0–100):",
+                min_value=0.0,
+                max_value=100.0,
+                value=80.0,
+                step=10.0,
+            )
+
+        r2c1, r2c2, r2c3, r2c4 = st.columns(4)
+        with r2c1:
+            gender_sel = st.selectbox("Gender:", ["Missing", "M", "F"])
+        with r2c2:
+            gtr_sel = st.selectbox("GTR > 90%:", ["Missing", "1", "0", "True", "False", "Yes", "No"])
+        with r2c3:
+            idh1_sel = st.selectbox("IDH1 status:", ["Missing", "Mutant", "Wildtype"])
+        with r2c4:
+            mgmt_sel = st.selectbox("MGMT status:", ["Missing", "Methylated", "Unmethylated"])
+
+        submitted = st.form_submit_button("Score Single Case")
+
+    if submitted:
+        try:
+            manual_df = build_manual_patient_dataframe(
+                subject_id=subj_id,
+                age_years=age_val,
+                kps=kps_val,
+                gender_val=gender_sel,
+                gtr_val=gtr_sel,
+                idh1_val=idh1_sel,
+                mgmt_val=mgmt_sel,
+                required_cols=list(bundle["feature_columns"]),
+            )
+            scored_manual = score_uploaded_dataframe(manual_df, bundle)
+            st.success("Scored single manual case.")
+            render_immediate_interpretation(scored_manual, bundle, key_prefix="tab4_manual")
+            st.dataframe(scored_manual, use_container_width=True)
+        except Exception as exc:
+            st.error(f"Could not score manual case: {exc}")
 
 
 def render_upload_and_predict_panel() -> None:
@@ -195,6 +306,10 @@ def render_upload_and_predict_panel() -> None:
         f"Selected features per score: `{len(bundle.get('selected_indices', []))}`"
     )
 
+    render_manual_single_patient_form(bundle)
+    st.divider()
+
+    st.markdown("#### Batch CSV Upload")
     uploaded_file = st.file_uploader(
         "Upload a CSV with clinical, molecular, and/or extracted radiomic features:",
         type=["csv"],
@@ -206,7 +321,7 @@ def render_upload_and_predict_panel() -> None:
             df_up = pd.read_csv(uploaded_file)
             scored_df = score_uploaded_dataframe(df_up, bundle)
             st.success(f"Scored {len(scored_df)} row(s).")
-            render_immediate_interpretation(scored_df, bundle)
+            render_immediate_interpretation(scored_df, bundle, key_prefix="tab4_csv")
             st.markdown("#### Scored Table")
             st.dataframe(scored_df, use_container_width=True)
             st.download_button(
